@@ -34,14 +34,6 @@ Scale: **Large** | Difficulty: **Medium** | Priority: **High** | Estimate: **2-3
 Scale: **Large** | Difficulty: **High** | Priority: **Medium** | Estimate: **3-4 weeks**
 
 
-## Reordering Genes UI - [#18](https://github.com/statgen/locuszoom/issues/18)
-
-* Drag genes up and down the genes panel to change the arrangement on tracks
-* Making it smart/graceful is the real hurdle
-
-Scale: **Large** | Difficulty: **High** | Priority: **Medium** | Estimate: **3-4 weeks**
-
-
 ## Resizable Instances - [#19](https://github.com/statgen/locuszoom/issues/19)
 
 * Make an entire instance SVG gracefully resizable
@@ -72,3 +64,9 @@ Scale: **Medium** | Difficulty: **Low** | Priority: **High** | Estimate: **1-2 w
 Scale: **HUGE** | Difficulty: **High** | Priority: **Medium** | Estimate: **3-4 weeks**
 
 
+## Reordering Genes UI - [#18](https://github.com/statgen/locuszoom/issues/18)
+
+* Drag genes up and down the genes panel to change the arrangement on tracks
+* Making it smart/graceful is the real hurdle
+
+Scale: **Large** | Difficulty: **High** | Priority: **Low** | Estimate: **3-4 weeks**
