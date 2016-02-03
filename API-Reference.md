@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ **API Reference**
+
 ## LocusZoom (singleton)
 
 * **`locuszoom`**  
