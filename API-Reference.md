@@ -5,12 +5,12 @@
 * **`locuszoom`**  
   A singleton object created by including the locuszoom plugin that defines the locuszoom namespace
 
-### Properties
+#### Properties
 
 * **`locuszoom.version`**  
   String value for current version number (e.g. "0.2")  
 
-### Methods
+#### Methods
 
 * **`locuszoom.addInstanceToDivById(id, datasource, layout, state)`**  
   Create a new locuszoom Instance inside an existing `<div>` by its ID  
@@ -36,12 +36,12 @@
 * **`locuszoom.prettyTicks(range, n, internal_only)`**  
   Javascript implementation of the [R pretty()](https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html) function; get "pretty" ticks for a given range  
 
-## Instance
+## [Instance](Instances)
 
 * **`locuszoom.Instance`**  
   An object representing a single occurrence of a locuszoom, including its current state  
 
-### Properties
+#### Properties
 
 * **`instance._panels`**  
   An id-indexed object containing all Panels belonging to the instance *(drop the underscore?)*  
@@ -82,13 +82,13 @@
 * **`instance.view`**  
   An object containing all parameters that affect the appearance of the instance, including its current dimensions and bounds on those dimensions *(belongs in state?)*  
 
-### Methods
+#### Methods
 
 * **`instance.addPanel(PanelClass)`**  
   Add a [Panel](Panels) of class `PanelClass` to the instance  
 
 * **`instance.initialize()`**  
-  Create all instance properties and insert/create all SVG/DOM elements, including initializing all Panels (but do not "render" any elements by setting positions or dimensions on anything)  
+  Create all instance properties and insert/create all SVG/DOM elements, including initializing all [Panels](Panels) (but do not "render" any elements by setting positions or dimensions on anything)  
 
 * **`instance.mapTo(chr, start, end)`**  
   Map the entire instance (and all child Panels) to a new region  
@@ -98,3 +98,27 @@
 
 * **`instance.stackPanels()`**  
   Automatically position panels based on panel positioning rules and values (default behavior: position panels vertically with equally proportioned heights)  
+
+## [Panel](Panels)
+
+* **`locuszoom.Panel`**  
+  An object representing a division of a locuszoom [Instance](Instances) for representing one or more data sets with one set of axes/labels
+
+#### Properties
+#### Methods
+
+## [Data](Data)
+
+* **`locuszoom.Data`**  
+  An object representing the data and requests for that data associated with all [Panels](Panels) in a locuszoom [Instance](Instances)
+
+#### Properties
+#### Methods
+
+## [Data Layer](Data_Layers)
+
+* **`locuszoom.DataLayer`**  
+  An object representing a distinct layer of data within a given [Panel](Panels)
+
+#### Properties
+#### Methods
