@@ -36,6 +36,8 @@
 * **`locuszoom.prettyTicks(range, n, internal_only)`**  
   Javascript implementation of the [R pretty()](https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html) function; get "pretty" ticks for a given range  
 
+***
+
 ## [Instance](Instances)
 
 * **`locuszoom.Instance`**  
@@ -99,6 +101,8 @@
 * **`instance.stackPanels()`**  
   Automatically position panels based on panel positioning rules and values (default behavior: position panels vertically with equally proportioned heights)  
 
+***
+
 ## [Panel](Panels)
 
 * **`locuszoom.Panel`**  
@@ -107,6 +111,8 @@
 #### Properties
 #### Methods
 
+***
+
 ## [Data](Data)
 
 * **`locuszoom.Data`**  
@@ -114,6 +120,8 @@
 
 #### Properties
 #### Methods
+
+***
 
 ## [Data Layer](Data_Layers)
 
