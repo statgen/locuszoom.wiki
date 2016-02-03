@@ -1,1 +1,1 @@
-![LocusZoom SVG Architecture](https://raw.githubusercontent.com/statgen/locuszoom/master/docs/svg_architecture.svg)
+![LocusZoom SVG Architecture](http://statgen.github.io/locuszoom/docs/svg_architecture.svg)
