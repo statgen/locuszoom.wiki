@@ -8,7 +8,13 @@
 #### Properties
 
 * **`locuszoom.version`**  
-  String value for current version number (e.g. "0.2")  
+  String value for current version number (e.g. "0.3")  
+
+* **`locuszoom.DefaultLayout`**  
+  Serializable object representing the default layout to use when no layout is defined  
+
+* **`locuszoom.DefaultState`**  
+  Serializable object representing the default state to use when no state is defined or can be detected from the `data-region` attribute of an HTML element being populated  
 
 #### Methods
 
@@ -45,11 +51,8 @@
 
 #### Properties
 
-* **`instance._panels`**  
+* **`instance.panels`**  
   An id-indexed object containing all Panels belonging to the instance *(drop the underscore?)*  
-
-* **`instance.controls`**  
-  An object for the control element (an html sibling to the `<svg>` element) used for displaying current SVG dimensions and establishing html form elements  
 
 * **`instance.curtain`**  
   An object for the curtain layer, an SVG layer for obscuring all content and interactive SVG elements with an overlay, optionally displaying text like an error message  
@@ -59,6 +62,9 @@
 
 * **`instance.initialized`**  
   A boolean to track whether the instance has had **`instance.initialize()`** called  
+
+* **`instance.layout`**  
+  A serializable object containing all parameters that affect the appearance and configuration of the instance, such as its current dimensions
 
 * **`instance.lzd`**  
   A [LocusZoom.Data.Requester](Data#Requester) object  
@@ -81,19 +87,22 @@
 * **`instance.ui`**  
   An object for the UI layer, an SVG layer for drawing UI elements such as resize handles for panels and the instance  
 
-* **`instance.view`**  
-  An object containing all parameters that affect the appearance of the instance, including its current dimensions and bounds on those dimensions *(belongs in state?)*  
-
 #### Methods
 
 * **`instance.addPanel(PanelClass)`**  
   Add a [Panel](Panels) of class `PanelClass` to the instance  
 
-* **`instance.initialize()`**  
-  Create all instance properties and insert/create all SVG/DOM elements, including initializing all [Panels](Panels) (but do not "render" any elements by setting positions or dimensions on anything)  
+* **`instance.initializeLayout()`**  
+  Insert/create all SVG/DOM elements and recursively call `initialize()` on all child [Panels](Panels)  
+
+* **`instance.initializeLayout()`**  
+  Parse the `layout` property to set dimensions and add child [Panels](Panels)  
 
 * **`instance.mapTo(chr, start, end)`**  
   Map the entire instance (and all child Panels) to a new region  
+
+* **`instance.refresh()`**  
+  Reload and redraw all data from the current values in `state`  
 
 * **`instance.setDimensions(width, height)`**  
   Update the dimensions of the instance and recursively redraw everything  
