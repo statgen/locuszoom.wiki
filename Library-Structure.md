@@ -1,4 +1,6 @@
-> [Wiki](Home) ▸ **API Reference**
+> [[Home]] ▸ **Library Structure**
+
+This page documents the properties and methods built into the LocusZoom library. For documentation on how to define a custom layout for a LocusZoom instance, see [[API Reference|API-Reference]].
 
 ## LocusZoom (singleton)
 
