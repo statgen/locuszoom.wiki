@@ -65,7 +65,7 @@ var layout = {
 
 ### `layout.panels`
 
-The panels object defines panels, by ID, for the LocusZoom plot. A Panel is a division of the overall plot with its own geometry. Panels can have arbitrarily many Data Layers, and Panels are responsible for rendering axes.
+The **`panels`** object defines panels, by ID, for the LocusZoom plot. A Panel is a division of the overall plot with its own geometry. Panels can have arbitrarily many Data Layers, and Panels are responsible for rendering axes.
 
 Example:
 
@@ -126,7 +126,7 @@ var layout = {
 
 ### `layout.panels :: panel.axes`
 
-The axes object defines axes for a panel, by ID. **Valid IDs are *only* `x`, `y1`, and `y2`**.
+The **`axes`** object defines axes for a panel, by ID. **Valid IDs are *only* `x`, `y1`, and `y2`**.
 
 Example:
 
@@ -146,8 +146,31 @@ panel {
   Label to appear on the axis.  
 
 * **`axis.label_function`** - *String*  
-  The name of a `LabelFunction` for creating a dynamic label relative to the values in `state`.  
-  See [[Label Functions]] for more details.
+  The name of a `LabelFunction` for creating a dynamic label relative to the values in `state`. See [[Label Functions]] for more details.  
+
+### `layout.panels :: panel.data_layers`
+
+The **`data_layers`** object defines Data Layers a panel, by ID. A Data Layer is a representation of data from a single Data Source.
+
+Example:
+
+```javascript
+panel {
+  data_layers:
+    positions: { ... },
+    genes: { ... },
+    ...
+  }
+}
+```
+
+### `layout.panels :: panel.data_layers :: data_layer`
+
+* **`data_layer.type`** - *String*  
+  The name of a defined `DataLayer` class. See [[Data Layers]] for more details.  
+
+* **`data_layer.fields`** - *Array*  
+  ...  
 
 ## State Object
 
