@@ -172,9 +172,10 @@ panel {
 * **`data_layer.fields`** - *Array*  
   ...  
 
-* **`data_layer.(x|y)_axis`** - *Object*
+* **`data_layer.(x|y)_axis`** - *Object*  
   An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
-  Both axes (**`data_layer.x_axis`** and **`data_layer.y_axis`**) should be defined as objects with at least a field defined on each for a data layer to render properly.
+
+  For a panel with axes, both axes (**`data_layer.x_axis`** and **`data_layer.y_axis`**) should be defined as objects with at least a field defined on each for a data layer to render properly.  Not all panels and data layers have axes in the traditional sense. If a panel / data layer does not define an **`x_axis`**, for example, then the x_axis (shown or not) is assumed to be genetic position and the range of the axis shown assumed to be bounded by the **`start`** and **`end`** values defined in the [State Object](#state-object).  
 
   * **`data_layer.(x|y)_axis.field`** - *String*  
     Name of the field to map to the axis. The field name used here should also be present in **`data_layer.fields`**.  
