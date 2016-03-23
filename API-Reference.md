@@ -170,7 +170,7 @@ panel {
   The name of a defined `DataLayer` class. See [[Data Layers]] for more details.  
 
 * **`data_layer.fields`** - *Array*  
-  ...  
+  An array of strings that map to valid fields in the [Data Sources Object](#data-sources-object).  These values will be processed during every request for data so that every data object stored in the Data Layer has each of these values as a named property.  
 
 * **`data_layer.(x|y)_axis`** - *Object*  
   An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
