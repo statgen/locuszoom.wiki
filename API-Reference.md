@@ -172,6 +172,26 @@ panel {
 * **`data_layer.fields`** - *Array*  
   ...  
 
+* **`data_layer.(x|y)_axis`** - *Object*
+  An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
+  Both axes (**`data_layer.x_axis`** and **`data_layer.y_axis`**) should be defined as objects with at least a field defined on each for a data layer to render properly.
+
+  * **`data_layer.(x|y)_axis.field`** - *String*  
+    Name of the field to map to the axis. The field name used here should also be present in **`data_layer.fields`**.  
+
+  * **`data_layer.(x|y)_axis.floor`** - *Number*  
+    Discrete minimum value for data points on the axis. By default the lower limit on the axis will be the lower limit of the extent of the data set mapped to the axis. This value can override that automatic limit by forcing a specific minimum value.  
+
+  * **`data_layer.(x|y)_axis.ceiling`** - *Number*  
+    Discrete maximum value for data points on the axis. By default the upper limit on the axis will be the upper limit of the extent of the data set mapped to the axis. This value can override that automatic limit by forcing a specific maximum value.  
+
+  * **`data_layer.(x|y)_axis.lower_buffer`** - *Number*  
+    Discrete maximum value for data points on the axis. By default the upper limit on the axis will be the upper limit of the extent of the data set mapped to the axis. This value can override that automatic limit by forcing a specific maximum value.  
+
+  * **`data_layer.y_axis.axis`** - *Number: 1 or 2*  
+    Number signifying which of the two available y axes to bind this data layer. **Only values `1` (left y-axis) and `2` (right y-axis) are valid.** If not set, or set to any value other than `1` or `2`, this value will default to `1`.  
+
+
 ## State Object
 
 ...
