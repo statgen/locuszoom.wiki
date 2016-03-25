@@ -52,16 +52,25 @@ var layout = {
 ### `layout`
 
 * **`width`** - *Number*  
-  Discrete width, in pixels, of the LocusZoom plot. Subject to being limited by **`min_width`**.  
+  Discrete width, in pixels, of the LocusZoom plot. Must be non-zero. Subject to being limited by **`min_width`**.  
 
 * **`height`** - *Number*  
-  Discrete height, in pixels, of the LocusZoom plot. Subject to being limited by **`min_height`**.  
+  Discrete height, in pixels, of the LocusZoom plot. Must be non-zero. Subject to being limited by **`min_height`**. 
+
+* **`aspect_ratio`** - *Number*  
+  Aspect ratio for the LocusZoom plot expressed as the evaluation of the plot's width divided by it's height (e.g. an aspect ratio of 8:5 would be `1.6`). Must be non-zero.  
 
 * **`min_width`** - *Number*  
   Minimum discrete width, in pixels, allowable for the LocusZoom plot. Will automatically increase if the sum of **`panels.{$panel_id}.min_width`** for each **`$panel_id`** is greater.  
 
 * **`min_height`** - *Number*  
   Minimum discrete height, in pixels, allowable for the LocusZoom plot. Will automatically increase if the sum of **`panels.{$panel_id}.min_height`** for each **`$panel_id`** is greater.  
+
+* **`resizable`** - *String: "manual", "responsive", or null/false*  
+  Whether and how a LocusZoom plot can be automatically resized.  
+  * `"manual"` - Provide a resize handle in the lower right corner of the plot that can be dragged by the user to resize the plot arbitrarily  
+  * `"responsive"` - Attempt to expand the plot to fill 100% of the available width of the containing element at all times. Attach a namespaced `window.resize` event listener to automatically resize the plot as resizing the browser window changes the available width in the containing element. **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
+  * `false` / `null` - Do not allow resizing of the plot.  
 
 ### `layout.panels`
 
@@ -100,7 +109,7 @@ var layout = {
   Height of the panel expressed as a proportion of the available height of the LocusZoom plot. Value should be a number in the range of `0.0` to `1.0`, with `1.0` meaning 100%.  
 
 * **`panel.origin`** - *Object*  
-  An object that defines where the panel will be positioned in the plot (by the panel's top left corner)  
+  An object that defines where the panel will be positioned in the plot (by the panel's top left corner) expressed as discrete pixel coordinates.  
 
   * **`panel.origin.x`** - *Number*  
     X-offset, in pixels, for the top-left corner of the panel (relative to the LocusZoom plot).  
@@ -108,6 +117,15 @@ var layout = {
   * **`panel.origin.y`** - *Number*  
     Y-offset, in pixels, for the top-left corner of the panel (relative to the LocusZoom plot).  
     **NOTE:** SVG y values go from the top down, so the SVG origin of (0,0) is in the top left corner.  
+
+* **`panel.proportional_origin`** - *Object*  
+  An object that defines where the panel will be positioned in the plot (by the panel's top left corner) expressed as proportions of the plot's dimensions.  
+
+  * **`panel.proportional_origin.x`** - *Number*  
+    X-offset, as a proportion of the plot's width, for the top-left corner of the panel (for example, 50% would be expressed as `0.5`).  
+
+  * **`panel.proportional_origin.y`** - *Number*  
+    Y-offset, as a proportion of the plot's height, for the top-left corner of the panel (for example, 25% would be expressed as `0.25`).  
 
 * **`panel.margin`** - *Object*  
   An object that defines the margins between a panel's boundaries and its content.  
