@@ -102,12 +102,6 @@ var layout = {
 * **`panel.min_height`** - *Number*  
   Minimum discrete height, in pixels, allowable for the panel. Able influence the **`min_height`** value on the parent layout.  
 
-* **`panel.proportional_width`** - *Number*  
-  Width of the panel expressed as a proportion of the available width of the LocusZoom plot. Value should be a number in the range of `0.0` to `1.0`, with `1.0` meaning 100%.  
-
-* **`panel.proportional_height`** - *Number*  
-  Height of the panel expressed as a proportion of the available height of the LocusZoom plot. Value should be a number in the range of `0.0` to `1.0`, with `1.0` meaning 100%.  
-
 * **`panel.origin`** - *Object*  
   An object that defines where the panel will be positioned in the plot (by the panel's top left corner) expressed as discrete pixel coordinates.  
 
@@ -117,6 +111,12 @@ var layout = {
   * **`panel.origin.y`** - *Number*  
     Y-offset, in pixels, for the top-left corner of the panel (relative to the LocusZoom plot).  
     **NOTE:** SVG y values go from the top down, so the SVG origin of (0,0) is in the top left corner.  
+
+* **`panel.proportional_width`** - *Number*  
+  Width of the panel expressed as a proportion of the available width of the LocusZoom plot. Value should be a number in the range of `0.0` to `1.0`, with `1.0` meaning 100%.  
+
+* **`panel.proportional_height`** - *Number*  
+  Height of the panel expressed as a proportion of the available height of the LocusZoom plot. Value should be a number in the range of `0.0` to `1.0`, with `1.0` meaning 100%.  
 
 * **`panel.proportional_origin`** - *Object*  
   An object that defines where the panel will be positioned in the plot (by the panel's top left corner) expressed as proportions of the plot's dimensions.  
