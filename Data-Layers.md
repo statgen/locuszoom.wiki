@@ -47,3 +47,43 @@ panel_id: {
 
 ## Data Layer Types
 
+LocusZoom has the following Data Layer types defined in the core:
+
+* [Genes](#genes)
+* [Scatter](#scatter)
+
+### Genes
+
+The **`genes`** Data Layer type implements a visualization of gene/transcript/exon information. It implements a custom tooltip rendering function to position tooltips (if defined) above or below genes depending on where there is available space (relative to the panel).
+
+#### Supported Attributes
+
+* **`label_font_size`** - *Number*  
+  Defaults to `12`.  
+
+* **`label_exon_spacing`** - *Number*  
+  Defaults to `4`.  
+
+* **`exon_height`** - *Number*  
+  Defaults to `16`.  
+
+* **`bounding_box_padding`** - *Number*  
+  Defaults to `6`.  
+
+* **`track_vertical_spacing`** - *Number*  
+  Defaults to `10`.  
+
+* **`selectable`** - *Boolean*  
+  Whether genes can be selected. If true will attach onClick handlers to each rendered gene to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
+
+### Scatter
+
+The **`scatter`** Data Layer type implements a standard scatter plot. It implements a custom tooltip rendering function to position tooltips (if defined) to the left or right of points depending on where there is available space (relative to the panel).
+
+#### Supported Attributes
+
+...
+
+## Defining Custom Data Layers
+
+...
