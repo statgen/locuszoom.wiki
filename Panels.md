@@ -73,7 +73,7 @@ var layout = {
 * **`axes`** - *Object*  
   An object that defines axes for a panel, by axis ID. **Supported axis IDs are *only* `x`, `y1`, and `y2`**.
 
-Example:
+  Example:
 
 ```javascript
 panel {
@@ -85,8 +85,8 @@ panel {
 }
 ```
 
-  * **`axis.label`** - *String*  
+  * **`axes.{x|y1|y2}.label`** - *String*  
     Label to appear on the axis.  
 
-  * **`axis.label_function`** - *String*  
+  * **`axes.{x|y1|y2}.label_function`** - *String*  
     The name of a `LabelFunction` for creating a dynamic label relative to the values in `state`. See [[Label Functions]] for more details.  
