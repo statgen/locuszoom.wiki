@@ -23,12 +23,12 @@ panel_id: {
   The name of a defined `DataLayer` class. LocusZoom Core comes pre-supplied with several types of Data Layers already defined and provides an API to create custom Data Layers as needed. See [Data Layer Types](#data-layer-types) for more details.  
 
 * **`data_layer.fields`** - *Array*  
-  An array of strings that map to valid fields in the [Data Sources Object](#data-sources-object).  These values will be processed during every request for data so that every data object stored in the Data Layer has each of these values as a named property.  
+  An array of strings that map to valid fields in the [[Data Sources]].  These values will be processed during every request for data so that every data object stored in the Data Layer has each of these values as a named property.  
 
 * **`data_layer.(x|y)_axis`** - *Object*  
   An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
 
-  For a panel with axes, both axes (**`data_layer.x_axis`** and **`data_layer.y_axis`**) should be defined as objects with at least a field defined on each for a data layer to render properly.  Not all panels and data layers have axes in the traditional sense. If a panel / data layer does not define an **`x_axis`**, for example, then the x_axis (shown or not) is assumed to be genetic position and the range of the axis shown assumed to be bounded by the **`start`** and **`end`** values defined in the [State Object](#state-object).  
+  For a panel with axes, both axes (**`data_layer.x_axis`** and **`data_layer.y_axis`**) should be defined as objects with at least a field defined on each for a data layer to render properly.  Not all panels and data layers have axes in the traditional sense. If a panel / data layer does not define an **`x_axis`**, for example, then the x_axis (shown or not) is assumed to be genetic position and the range of the axis shown assumed to be bounded by the **`start`** and **`end`** values defined in the [[State]].  
 
   * **`data_layer.(x|y)_axis.field`** - *String*  
     Name of the field to map to the axis. The field name used here should also be present in **`data_layer.fields`**.  
