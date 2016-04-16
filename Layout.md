@@ -1,8 +1,8 @@
 > [[Home]] ▸ [[API Reference]] ▸ **Layout**
 
-# Layout Object
+# Layout
 
-A **layout** is a serializable object that describes every customizable feature of a LocusZoom plot with nested values.
+A **layout** is a serializable object that describes every customizable feature of a LocusZoom plot with nested values. It should only ever contain scalar values, arrays, and objects - no functions!
 
 Example:
 
