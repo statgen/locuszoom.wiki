@@ -27,7 +27,7 @@ var layout = {
 };
 ```
 
-### `layout`
+## Supported Attributes
 
 * **`state`** - *Object*  
   The state contains information describing the current parameters used to query/filter data and current selections and/or customizations by the end user. For more information see [[State]].
