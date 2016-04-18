@@ -45,6 +45,9 @@ panel_id: {
   * **`data_layer.y_axis.axis`** - *Number: 1 or 2*  
     Number signifying which of the two available y axes to bind this data layer. **Only values `1` (left y-axis) and `2` (right y-axis) are valid.** If not set, or set to any value other than `1` or `2`, this value will default to `1`.  
 
+* **`data_layer.color`** - *String _or_ Object*  
+  A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
+
 ## Data Layer Types
 
 LocusZoom has the following Data Layer types defined in the core:
@@ -59,19 +62,19 @@ The **`genes`** Data Layer type implements a visualization of gene/transcript/ex
 #### Supported Attributes
 
 * **`label_font_size`** - *Number*  
-  Defaults to `12`.  
+  Font size (letter height) in pixels for each gene's label. Defaults to `12`.  
 
 * **`label_exon_spacing`** - *Number*  
-  Defaults to `4`.  
+  Spacing in pixels between the baseline of each gene's label and the top of exons for that gene. Defaults to `4`.  
 
 * **`exon_height`** - *Number*  
-  Defaults to `16`.  
+  Height, in pixels, of each exon in each gene. Defaults to `16`.  
 
 * **`bounding_box_padding`** - *Number*  
-  Defaults to `6`.  
+  Single value in pixels to be used as top, bottom, left, and right padding from data displayed to represent a given gene to its bounding box. The bounding box is directly displayed when a gene is selected but is otherwise invisible, however it represents the "footprint" of a gene in the data layer when the data layer's render function positions genes on tracks such that none overlap. Thus, a larger `bounding_box_padding` will give genes more space during automatic positioning. Defaults to `6`.  
 
 * **`track_vertical_spacing`** - *Number*  
-  Defaults to `10`.  
+  Vertical space between gene tracks, in pixels, in which nothing will be rendered. Defaults to `10`.  
 
 * **`selectable`** - *Boolean*  
   Whether genes can be selected. If true will attach onClick handlers to each rendered gene to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
@@ -82,7 +85,11 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
 
 #### Supported Attributes
 
-...
+* **`point_size`** - *Number*  
+  Size, in square pixels, to render each point in the scatter plot. For example, a square point with a `point_size` of 64 will be an 8x8 square. Defaults to `40`.  
+
+* **`point_shape`** - *String*  
+  Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".
 
 ## Defining Custom Data Layers
 
