@@ -22,36 +22,36 @@ panel_id: {
 * **`type`** - *String*  
   The name of a defined `DataLayer` class. LocusZoom Core comes pre-supplied with several types of Data Layers already defined and provides an API to create custom Data Layers as needed. See [Data Layer Types](#data-layer-types) for more details.  
 
-* **`data_layer.fields`** - *Array*  
+* **`fields`** - *Array*  
   An array of strings that map to valid fields in the [[Data Sources]].  These values will be processed during every request for data so that every data object stored in the Data Layer has each of these values as a named property.  
 
-* **`data_layer.(x|y)_axis`** - *Object*  
+* **`(x|y)_axis`** - *Object*  
   An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
 
   For a panel with axes, both axes (**`data_layer.x_axis`** and **`data_layer.y_axis`**) should be defined as objects with at least a field defined on each for a data layer to render properly.  Not all panels and data layers have axes in the traditional sense. If a panel / data layer does not define an **`x_axis`**, for example, then the x_axis (shown or not) is assumed to be genetic position and the range of the axis shown assumed to be bounded by the **`start`** and **`end`** values defined in the [[State]].  
 
-  * **`data_layer.(x|y)_axis.field`** - *String*  
+  * **`(x|y)_axis.field`** - *String*  
     Name of the field to map to the axis. The field name used here should also be present in **`data_layer.fields`**.  
 
-  * **`data_layer.y_axis.axis`** - *Number: 1 or 2*  
+  * **`y_axis.axis`** - *Number: 1 or 2*  
     Number signifying which of the two available y axes to bind this data layer. **Only values `1` (left y-axis) and `2` (right y-axis) are valid.** If not set, or set to any value other than `1` or `2`, this value will default to `1`.  
 
-  * **`data_layer.(x|y)_axis.floor`** - *Number*  
+  * **`(x|y)_axis.floor`** - *Number*  
     Discrete minimum value for data points on the axis. By default the lower limit on the axis will be the lower limit of the extent of the data set mapped to the axis. This value can override that automatic limit by forcing a specific minimum value.  
 
-  * **`data_layer.(x|y)_axis.ceiling`** - *Number*  
+  * **`(x|y)_axis.ceiling`** - *Number*  
     Discrete maximum value for data points on the axis. By default the upper limit on the axis will be the upper limit of the extent of the data set mapped to the axis. This value can override that automatic limit by forcing a specific maximum value.  
 
-  * **`data_layer.(x|y)_axis.lower_buffer`** - *Number*  
+  * **`(x|y)_axis.lower_buffer`** - *Number*  
     Amount to expand to the lower end of an axis as a proportion of the extent of the data. For instance, if a data ranges from 30 to 70 and the lower buffer is set to `0.25` then the lower end of the axis will be expanded by 25% of the extent of the data (70 - 30 = 40 units), or 10 units, dropping the lower end of the axis to 20. Any buffer defined here will be overridden if a `floor` is also defined.  
 
-  * **`data_layer.(x|y)_axis.upper_buffer`** - *Number*  
+  * **`(x|y)_axis.upper_buffer`** - *Number*  
     Amount to expand to the upper end of an axis as a proportion of the extent of the data. For instance, if a data ranges from 0 to 50 and the upper buffer is set to `0.1` then the upper end of the axis will be expanded by 10% of the extent of the data (50 - 0 = 50 units), or 5 units, expanding the upper end of the axis to 55. Any buffer defined here will be overridden if a `ceiling` is also defined.  
 
-  * **`data_layer.(x|y)_axis.min_extent`** - *Array*  
+  * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
 
-* **`data_layer.color`** - *String _or_ Object*  
+* **`color`** - *String _or_ Object*  
   A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
 
 ## Data Layer Types
