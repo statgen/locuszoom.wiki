@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [API Reference](API_Reference) ▸ **Panels**
+> [Wiki](Home) ▸ [API Reference](API-Reference) ▸ **Panels**
 
 # Panels
 
