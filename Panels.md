@@ -86,7 +86,58 @@ panel {
 ```
 
   * **`axes.{x|y1|y2}.label`** - *String*  
-    Label to appear on the axis.  
+    Static label to appear on the axis.  
 
   * **`axes.{x|y1|y2}.label_function`** - *String*  
-    The name of a `LabelFunction` for creating a dynamic label relative to the values in `state`. See [[Label Functions]] for more details.  
+    The name of a `LabelFunction` for creating a dynamic label relative to the values in `state`. See [[Label Functions]] for more details. If set this will override any `label` value.  
+
+  * **`axes.{x|y1|y2}.label_offset`** - *Number*  
+    Distance, in pixels, to shift the axis label away from its axis. This value is interpreted differently for each axis ID (e.g. for the `x` axis this value shift the label downward, for `y1` it shifts the label to the left, and for `y2` it shifts the label to the right).  
+
+  * **`axes.{x|y1|y2}.tick_format`** - *String*  
+    If defined and set to "region" then the values on the axis will be interpreted as region/position values and formatted accordingly.  
+
+  * **`axes.{x|y1|y2}.ticks`** - *Array*  
+    An array of discrete ticks to apply to the axis. If not provided then ticks will be automatically generated. The `ticks` array can be a simple list of discrete numbers, like so:  
+
+```javascript
+x: { 
+  ticks: [ 0, 10, 20, 30, 40 ]
+}
+```
+
+    Or the `ticks` array can be an array of objects for finer control over how each tick is rendered. For example:  
+
+```javascript
+x: { 
+  ticks: [ 
+    {
+      x: 10,
+      text: "infectious diseases",
+      style: { color: "#FF0000", "text-anchor": "start" },
+      transform: "rotate(45)"
+    },
+    {
+      x: 200,
+      text: "mental disorders",
+      style: { color: "#00DD00", "text-anchor": "start" },
+      transform: "rotate(45)"
+    },
+    ...
+  ]
+}
+```
+
+    Supported values for tick objects:
+
+    * **`axes.{x|y1|y2}.ticks[t].x`** - *Number*  
+    X value (in terms of the data set, *not* pixels on the plot) for which the tick should be rendered.  
+
+    * **`axes.{x|y1|y2}.ticks[t].text`** - *String*  
+    Text to use the visible label for the tick.  
+
+    * **`axes.{x|y1|y2}.ticks[t].style`** - *Object*  
+    Object describing styles for the tick label. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
+
+    * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
+    Transformation string to apply to the tick label. See [SVG transform documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) for supported syntax.  
