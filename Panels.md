@@ -106,7 +106,7 @@ x: {
 }
 ```
 
-    Or the `ticks` array can be an array of objects for finer control over how each tick is rendered. For example:  
+  Or the `ticks` array can be an array of objects for finer control over how each tick is rendered. For example:  
 
 ```javascript
 x: { 
@@ -128,7 +128,7 @@ x: {
 }
 ```
 
-    Supported values for tick objects:
+  Supported values for tick objects:
 
     * **`axes.{x|y1|y2}.ticks[t].x`** - *Number*  
     X value (in terms of the data set, *not* pixels on the plot) for which the tick should be rendered.  
