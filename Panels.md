@@ -141,3 +141,8 @@ x: {
 
   * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
     Transformation string to apply to the tick label. See [SVG transform documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) for supported syntax.  
+
+### Data Layers
+
+* **`data_layers`** - *Object*  
+  An object describing all Data Layers in the Panel. For more information see [[Data Layers]].
