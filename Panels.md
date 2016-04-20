@@ -130,14 +130,14 @@ x: {
 
   Supported values for tick objects:
 
-    * **`axes.{x|y1|y2}.ticks[t].x`** - *Number*  
+  * **`axes.{x|y1|y2}.ticks[t].x`** - *Number*  
     X value (in terms of the data set, *not* pixels on the plot) for which the tick should be rendered.  
 
-    * **`axes.{x|y1|y2}.ticks[t].text`** - *String*  
+  * **`axes.{x|y1|y2}.ticks[t].text`** - *String*  
     Text to use the visible label for the tick.  
 
-    * **`axes.{x|y1|y2}.ticks[t].style`** - *Object*  
+  * **`axes.{x|y1|y2}.ticks[t].style`** - *Object*  
     Object describing styles for the tick label. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
 
-    * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
+  * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
     Transformation string to apply to the tick label. See [SVG transform documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) for supported syntax.  
