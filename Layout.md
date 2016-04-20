@@ -53,5 +53,7 @@ var layout = {
   * `"responsive"` - Attempt to expand the plot to fill 100% of the available width of the containing element at all times. Attach a namespaced `window.resize` event listener to automatically resize the plot as resizing the browser window changes the available width in the containing element. **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
   * `false` / `null` - Do not allow resizing of the plot.  
 
+### Panels
+
 * **`panels`** - *Object*  
   An object describing all Panels in the plot. For more information see [[Panels]].
