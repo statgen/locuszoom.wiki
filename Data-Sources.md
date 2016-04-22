@@ -18,7 +18,7 @@ Here we've supplied a "namespace" for this data source. When you specify a field
 
 See the documentation for the existing data source objects to see what parameters and properties they have.
 
-## Creating a custom data source
+## The Internal Workings of the DataSource Class
 
 It is relatively straight forward to create your own `DataSource` object or to customize the behavior of an existing `DataSource` object. A `DataSource` is really just an object that can respond to a `getData()` function call. The default data sources have a `getData` method that looks roughly like this
 
@@ -54,9 +54,47 @@ The basic `getRequest` method looks like this
 
 So if you just wanted to change the URL where data is coming from, you can override the `getURL` method of your data source object. If you needed to post data our send other information you would need to write your own `getRequest` method. This method just needs to return a Promise with the data retrieved from the API or calculated within the object.
 
-## Testing Data Sources
+## Creating a Data Source by extending `DataSouce`
 
-If you want to test data retrieve from your data source, it's usually best to create a `Data.Requester` object yourself (which normally is done for you by the LocusZoom object). Here we create a minimal example of data sources.
+The easiest way to create a DataSource would be to extend the base `DataSource` class and then write custom implementations of the `getURL` and `parseResuest` methods. For example
+
+    var MySource = function(init) {
+        this.parseInit(init);
+    }
+    MySource.prototype = Object.create(LocusZoom.Data.Source.prototype);
+    MySource.prototype.constructor = MySource;
+    MySource.prototype.getURL = function(state, chain, fields) {
+        var analysis = state.analysis || chain.header.analysis || this.params.analysis || 3;
+        return this.url + "results/?filter=analysis in " + analysis  +
+            " and chromosome in  '" + state.chr + "'" +
+            " and position ge " + state.start +
+            " and position le " + state.end;
+    };
+    MySource.prototype.parseResponse = function(resp, chain, fields, outnames, trans) {
+        var x = resp.data;
+        var records = [];
+        fields.forEach(function(f) {
+            if (!(f in x)) {throw "field " + f + " not found in response";}
+        });
+        for(var i = 0; i < x.position.length; i++) {
+            var record = {};
+            for(var j=0; j<fields.length; j++) {
+                var val = x[fields[j]][i];
+                if (trans && trans[j]) {
+                    val = trans[j](val);
+                }
+                record[outnames[j]] = val;
+            }
+            records.push(record);
+        }
+        var res = {header: chain.header || {}, body: records};
+        return res;
+    };
+    MySource.SOURCE_NAME = "MyAssociationSource";
+
+## Creating a Data Source from Scratch
+
+Here's an example of a pair of data sources created from scratch (no assumptions about where the data is coming from).
 
     var MyDataSourceA = function() {
         this.baseNumber = {apple: 10, orange:100}
@@ -101,6 +139,8 @@ If you want to test data retrieve from your data source, it's usually best to cr
             return promise;
         }.bind(this);
     };
+
+If you want to test data retrieve from your data source, it's usually best to create a `Data.Requester` object yourself (which normally is done for you by the LocusZoom object). Here we create a minimal example using the above data sources.
 
     var ds = new LocusZoom.DataSources();
     ds.addSource("a", new MyDataSourceA());
