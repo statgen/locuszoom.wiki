@@ -6,5 +6,4 @@
     * [[State]]
     * [[Panels]]
     * [[Data Layers]]
-* [[Library Structure|Library-Structure]]
 * [[SVG Architecture|SVG-Architecture]]
