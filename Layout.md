@@ -47,6 +47,9 @@ var layout = {
 * **`min_height`** - *Number*  
   Minimum discrete height, in pixels, allowable for the LocusZoom plot. Will automatically increase if the sum of **`panels.{$panel_id}.min_height`** for each **`$panel_id`** is greater.  
 
+* **`panel_boundaries`** - *Boolean*  
+  Whether or not to show draggable boundary elements between panels when the mouse is over the plot that allow for a user to adjust the heights of panels on an individual basis. Defaults to `true`.  
+
 * **`resizable`** - *String: "manual", "responsive", or null/false*  
   Whether and how a LocusZoom plot can be automatically resized.  
   * `"manual"` - Provide a resize handle in the lower right corner of the plot that can be dragged by the user to resize the plot arbitrarily  
