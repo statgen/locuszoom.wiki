@@ -42,10 +42,10 @@ var layout = {
   Aspect ratio for the LocusZoom plot expressed as the evaluation of the plot's width divided by it's height (e.g. an aspect ratio of 8:5 would be `1.6`). Must be non-zero.  
 
 * **`min_width`** - *Number*  
-  Minimum discrete width, in pixels, allowable for the LocusZoom plot. Will automatically increase if the sum of **`panels.{$panel_id}.min_width`** for each **`$panel_id`** is greater.  
+  Minimum discrete width, in pixels, allowable for the LocusZoom plot. May automatically increase to the greatest **`panels.{$panel_id}.min_width`** for each **`$panel_id`**.  
 
 * **`min_height`** - *Number*  
-  Minimum discrete height, in pixels, allowable for the LocusZoom plot. Will automatically increase if the sum of **`panels.{$panel_id}.min_height`** for each **`$panel_id`** is greater.  
+  Minimum discrete height, in pixels, allowable for the LocusZoom plot. May automatically increase based on **`panels.{$panel_id}.min_height`** and **`panels.{$panel_id}.proportional_height`** for each **`$panel_id`**.  
 
 * **`panel_boundaries`** - *Boolean*  
   Whether or not to show draggable boundary elements between panels when the mouse is over the plot that allow for a user to adjust the heights of panels on an individual basis. Defaults to `true`.  
