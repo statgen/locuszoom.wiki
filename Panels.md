@@ -70,6 +70,15 @@ var layout = {
   * **`margin.left`** - *Number*  
     Margin, in pixels, of the left edge of a panel to its content  
 
+* **`title`** - *String*
+  A string denoting the title of the panel. If defined this will appear in large font in the upper left corner of the panel, independent of the panel's margins. Panel titles are rendered as text elements inside the SVG of the plot, so HTML will not be rendered.  
+
+* **`description`** - *String*
+  A string denoting a description of the panel. If defined, and if the panel's `controls` parameter is defined and is set to enable `description`, then this value can be visible by way of a button in the controls element for the panel. Panel descriptions are HTML elements positioned over the plot, so arbitrary HTML in a description definition will be rendered.  
+
+* **`y_index`** - *Number*  
+  An integer ranging from `0` to `n-1` denoting the panel's position relative to other `n` panels in a vertical orientation in the plot. If not defined this value will be automatically assigned in the order the panel is added to the plot.  
+
 * **`axes`** - *Object*  
   An object that defines axes for a panel, by axis ID. **Supported axis IDs are *only* `x`, `y1`, and `y2`**.
 
@@ -141,6 +150,20 @@ x: {
 
   * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
     Transformation string to apply to the tick label. See [SVG transform documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) for supported syntax.  
+
+### Controls
+
+* **`controls`** - *Object*  
+  The controls element provides panel-wide information and UI elements in an HTML element that appears at the top right corner of the panel, partially transparent, when the mouse is over the plot. As the mouse hovers over elements within the controls panel they become opaque. The following parameters for the panel controls element are supported:
+
+  * **`controls.description`** - *Boolean*  
+    Whether to show a button denoted `?` which, when clicked, will toggle the appearance of an overlay element containing the panel's `description` parameter (rendered as HTML). Defaults to `true`.  
+
+  * **`controls.reposition`** - *Boolean*  
+    Whether to show a buttons denoted `▴` and `▾` which, when clicked, will move the panel up or down in terms of its `y_index`. A "move up" button will still be visible but will be automatically disabled if the panel is at the top of the stack, and the same behavior applies to the "move down" button when the panel is at the bottom of the stack. Defaults to `true`.  
+
+  * **`controls.remove`** - *Boolean*  
+    Whether to show a button denoted `×` which, when clicked, will remove the panel from the plot. Defaults to `true`.  
 
 ### Data Layers
 
