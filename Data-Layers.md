@@ -59,13 +59,14 @@ panel_id: {
 LocusZoom has the following Data Layer types defined in the core:
 
 * [Genes](#genes)
+* [Line](#line)
 * [Scatter](#scatter)
 
 ### Genes
 
 The **`genes`** Data Layer type implements a visualization of gene/transcript/exon information. It implements a custom tooltip rendering function to position tooltips (if defined) above or below genes depending on where there is available space (relative to the panel).
 
-#### Supported Attributes
+#### Genes-Specific Attributes
 
 * **`label_font_size`** - *Number*  
   Font size (letter height) in pixels for each gene's label. Defaults to `12`.  
@@ -85,17 +86,50 @@ The **`genes`** Data Layer type implements a visualization of gene/transcript/ex
 * **`selectable`** - *Boolean*  
   Whether genes can be selected. If true will attach onClick handlers to each rendered gene to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
 
+### Line
+
+The **`line`** Data Layer type implements a standard line plot. It implements a custom tooltip rendering function to position a tooltip (if defined) that updates with new values as the mouse moves along the rendered line.
+
+#### Line-Specific Attributes
+
+* **`interpolate`** - *String*  
+  Interpolation mode for the line to be applied to the line directly using d3's `interpolate()` method (documentation [here](https://github.com/d3/d3/wiki/SVG-Shapes#line_interpolate)). Defaults to `linear`.  
+
+* **`style`** - *Object*  
+  CSS styles built as an object to be applied to the line directly using d3's `style()` method (documentation [here](https://github.com/d3/d3/wiki/Selections#style)).
+
+  Defaults to:
+
+```javascript
+{
+  "fill": "transparent",
+  "stroke-width": "2px"
+}
+```
+
+* **`hitarea_width`** - *Number*  
+  Stroke width (in pixels) to apply to invisible hit area rendered over the line. This hit area is used to detect mouse interaction with the line (instead of the line itself to allow for intuitive mouse behavior when working with a thin or dotted line). Note that a wider hit area may decrease the accuracy of the mouse event's position relative to the line. Defaults to `5`.  
+
+* **`selectable`** - *Boolean*  
+  Whether scatter points can be selected. If true will attach onClick handlers to each rendered point to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
+
 ### Scatter
 
 The **`scatter`** Data Layer type implements a standard scatter plot. It implements a custom tooltip rendering function to position tooltips (if defined) to the left or right of points depending on where there is available space (relative to the panel).
 
-#### Supported Attributes
+#### Scatter-Specific Attributes
+
+* **`id_field`** - *String*  
+  Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
 
 * **`point_size`** - *Number*  
   Size, in square pixels, to render each point in the scatter plot. For example, a square point with a `point_size` of 64 will be an 8x8 square. Defaults to `40`.  
 
 * **`point_shape`** - *String*  
   Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".
+
+* **`selectable`** - *Boolean*  
+  Whether scatter points can be selected. If true will attach onClick handlers to each rendered point to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
 
 ## Defining Custom Data Layers
 
