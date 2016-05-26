@@ -1,36 +1,96 @@
 # LocusZoom Data Source Overview
 
-LocusZoom is designed to pull together data from different data sources and merge it together before plotting. LocusZoom is initialized with a `DataSources` object which contains a collection of `DataSource` objects with a unique namespace string. Data retrieval is managed by the `DataRequestor` object internally within the LocusZoom object.
+LocusZoom is designed to pull together data from different data sources and merge it together before plotting. LocusZoom is initialized with a `DataSources` object which contains a collection of `DataSource` objects with a unique namespace string. These `DataSource` objects are typically pulled from the `KnownDataSources` collection. Data retrieval is managed by the `DataRequestor` object internally within the LocusZoom object.
 
-## Specifying Data Sources
+## Known Data Sources
 
-For API endpoints that conform to the expected LocusZoom API, we have a set of existing data source objects that can be used to retrieve data.  These can be added to a DataSources object as either objects or as a character representation. For example, first create a DataSources collection
+LocusZoom comes with objects that are set up to handle data that conform to our [data sharing API](http://portaldev.sph.umich.edu/docs/api/v1/). For the different endpoints described  in the documentation, we have create objects that will take care of forming request and parsing the response data. These objects are managed by the `LocusZoom.KnownDataSources` object.
+
+| Class Name | Short Name |
+| ---- | ---- |
+| LocusZoom.Data.AssociationSource | "AssociationLZ" |
+| LocusZoom.Data.LDSource | "LDLZ" |
+| LocusZoom.Data.GeneSource | "GeneLZ" |
+| LocusZoom.Data.RecombinationRateSource | "RecombLZ" |
+| LocusZoom.Data.BEDTrackSource | "BEDLZ" |
+| LocusZoom.Data.StaticSource | "StaticJSON" |
+
+You can either create objects using the full class name
+
+	# use "new" here
+    var ds = new LocusZoom.Data.AssociationSource("http://url.com")
+	
+or you can create them from the `LocusZoom.KnownDataSources` object using the short name
+
+	# these will produce the same results
+    var ds = LocusZoom.KnownDataSources.create("AssociationLZ", "http://url.com")
+	# or, using "new"
+	var ds = new (LocusZoom.KnownDataSources.get("AssociationLZ"))("http://url.com")
+	
+We discuss how to create your own data sources below.
+
+## Specifying Data Sources For Your Plot
+
+LocusZoom requires you to define a collection of data sources so it knows where to retrieve your data from. Those data sources are stored in a `LocusZoom.DataSources` collection. You can create such a collection
 
     var data_sources = new LocusZoom.DataSources();
 
-We've defined an "AssociationLZ" data source that can be used to retrieve p-values for single marker association studies. That can be added with
+These data source collections are designed to associate a data "namespace" to a data source object. This namespace will be used to identify which data source different fields should be retrieved from.
 
-    data_sources.addSource("assoc", ["AssociationLZ", {url: "http://server.com/api/single/", params: {analysis: 3}}]);
+You can either add an initialized data source object or you can pass in an array of values which will be passed to `LocusZoom.KnownDataSources.create` to initialize the object for you. For example, where will initialize two different sources using each of the different methods.
 
-Here we've supplied a "namespace" for this data source. When you specify a field from this data source when building a plot, you will use "namespace:field". For example, if this data source provides a "pvalue" field, you would specify "assoc:pvalue" to access that field from this data source. The second parameter can either be a custom `DataSource` object or an array where the first value is the reserved name of the data source. If that data source has properties or parameters that can be customized, those values can be passed as an object in the second position in the array. Here we've defined the URL property and set up an analysis ID parameter. If you just want to set a URL but no parameters, you can specify the URL as a simple string rather than an object. For example. 
+    data_sources.add("trait1", ["AssociationLZ", {url: "http://server.com/api/single/", params: {analysis: 1}}]);
+    data_sources.add("trait2", new  LocusZoom.Data.AssociationSource({url: "http://server.com/api/single/", params: {analysis: 2}}]));
 
-    data_sources.addSource("ld", ["LDLZ" ,"http://server.com/api/pair/LD/"]);
+Here we've supplied a different "namespace" for each data source. When you specify a field from these data source when building a plot, you will use "namespace:field". For example, if these data sources provide a "pvalue" field, you would specify either "trait1:pvalue" or "trait2:pvalue" to access data from each of those sources. 
 
 See the documentation for the existing data source objects to see what parameters and properties they have.
 
-## The Internal Workings of the DataSource Class
+## Understanding the Data Chain
 
-It is relatively straight forward to create your own `DataSource` object or to customize the behavior of an existing `DataSource` object. A `DataSource` is really just an object that can respond to a `getData()` function call. The default data sources have a `getData` method that looks roughly like this
+When you retrieve data for your data layers, you can combine data from different data sources. The data source objects are responsible for adding their data to the data that was retrieved before. Data is passed to different data sources in the order in which the namespaces appear in the request. For example, if you make a call to the `DataRequestor` that looks like
 
-    getData = function(state, fields, outnames, transformations) {
-        return function (chain) {
-            return getRequest(state, chain, fields).then(function(resp) {
-                return parseResponse(resp, chain, fields, outnames, trans);
-            });
-        };
-    };
+	var data_sources = new LocusZoom.DataSources();
+    data_sources.add("trait", ["AssociationLZ", "http://server.com/api/single/"]);
+	data_sources.add("ld", ["LDLZ", "http://server.com/api/single/"]);
+    var requestor = new LocusZoom.DataRequestor(data_sources);
+	requestor.getData(state, ["trait:position","trait:id", "trait:pvalue","ld:best"]);
+	
+Here the data will be first requested from the "trait" data source. Then, after that data has been processed, that data will be passed to the "ld" source and that information can be used to make a request for more data. In the case of "ld:best", the data source can look at the p-values returned by the association source, find the most significant p-value, and then calcualte the LD between that variant and the rest of the variants. This passing of data is called the "chain". It's just an object with a header and body. Each data source is responsible for updating the chain object with data requested from it.
 
-The `getData` function should return a function that will accept data retrieved from other data sources and return data appended to that object. The idea is that data is chained through each of the data sources involved in a particular request for a panel. Each data source it responsible for taking what can before it (if anything) and merging it's own data in. 
+## Creating Your Own Data Source
+
+It is relatively straight forward to create your own `DataSource` object or to customize the behavior of an existing `DataSource` object. To do this, you will need to use the `LocusZoom.Data.Source.extend()` method. For example
+
+    var mysource = LocusZoom.Data.Source.extend();
+	
+By default, sources are set to work with GET requests and will understand data returned as an array of objects or a named object with arrays of values. If your API end point satisfied these requirements, you just need to tell your data source where to pull the data from by customizing the `getURL` method
+
+    mysource.prototype.getURL = function(state, chain, fields) {
+		return "http://server.com/api/" + state.chromosome
+	}
+	
+You have access to the `state` of the plot. This keeps track of things like the current chromosome and position ranges. You also have access to any data from previously executed data sources in the `chain` object. And finally you have access to the list of fields requested from your data source.
+
+The `extend()` method can take three parameters
+
+    LocusZoom.Data.Source.extend(constructorFun, shortName, base)
+	
+You can pass in a constructor function that you would like to be called on initialization. You can optionally pass in a `shortName` if you would like to register your data source with the `KnownDataSources`. This will allow you to use the short name when creating your `DataSources` collection. And finally you can specify a base class. By default you inherit from the default `Data.Source` class. If you would like to have acess to the prototype methods for a different class, you can specify that class by either passing in an instantiated object, or by passing in a short name of an existing data source as string.
+
+Sometimes, however, more customization will be required than just creating a `getURL` method. The basic data source object has many more methods that you can customize for your own data end points. Most of the work happens in the `getData` function. Here is a list of functions that are called by default in the `getData` method
+
+
+    getData(state, fields, outnames, transformations)
+        getRequest(state, chain, fields)
+		    getCacheKey(state, chain, fields)
+			    getURL(state, chain, fields)
+			fetchRequest(state, chain, fields)
+			    getURL(state, chain, fields)
+        parseResponse(resp, chain, fields, outnames, transformations)
+		    parseData(data, fields, outnames, transformations)
+
+You can choose to re-implement any of these default behaviors. Or you can just write your own `getData` function. The only requirement is that this function return another function which takes a `chain` as a parameter and returns a `chain`.
 
 The parameters passed to `getData` are
 * `state` - this is the current "state" of the plot. This is where values like the chromosome and start/end positions are chared
@@ -38,115 +98,6 @@ The parameters passed to `getData` are
 * `outnames` - this is an array with length equal to `fields` with the original requested field name. This value contains the data source namespace. The data output for each field should be given the name in this array.
 * `transformations` - this is an array with length equal to `fields` with the collection of transformations functions specified by the user to be run on the returned field.
 
-The basic format of merging new values will look something like this for record `i` and field `j`
-
-    chain.body[i][outnames[j]] = transformations[j]( data[i][fields[j]] )
-
-As mentioned before, instead of just returning data, we are adding it to the "data chain." The `chain` is an object with a `header` and `body`. Metadata or important parameters about the request go in the header and the data used for plotting should go in the body.
+As mentioned before, instead of just returning data, we are adding it to the data "chain." The `chain` is an object with a `header` and `body`. Metadata or important parameters about the request go in the header and the data used for plotting should go in the body.
 
 The requesting and parsing of responses should always return `Promise` objects in order to coordinate interactions between sources. 
-
-The basic `getRequest` method looks like this
-
-    getRequest = function(state, chain, fields) {
-        return LocusZoom.createCORSPromise("GET", getURL(state, chain, fields));
-    };
-
-So if you just wanted to change the URL where data is coming from, you can override the `getURL` method of your data source object. If you needed to post data our send other information you would need to write your own `getRequest` method. This method just needs to return a Promise with the data retrieved from the API or calculated within the object.
-
-## Creating a Data Source by extending `DataSouce`
-
-The easiest way to create a DataSource would be to extend the base `DataSource` class and then write custom implementations of the `getURL` and `parseResuest` methods. For example
-
-    var MySource = function(init) {
-        this.parseInit(init);
-    }
-    MySource.prototype = Object.create(LocusZoom.Data.Source.prototype);
-    MySource.prototype.constructor = MySource;
-    MySource.prototype.getURL = function(state, chain, fields) {
-        var analysis = state.analysis || chain.header.analysis || this.params.analysis || 3;
-        return this.url + "results/?filter=analysis in " + analysis  +
-            " and chromosome in  '" + state.chr + "'" +
-            " and position ge " + state.start +
-            " and position le " + state.end;
-    };
-    MySource.prototype.parseResponse = function(resp, chain, fields, outnames, trans) {
-        var x = resp.data;
-        var records = [];
-        fields.forEach(function(f) {
-            if (!(f in x)) {throw "field " + f + " not found in response";}
-        });
-        for(var i = 0; i < x.position.length; i++) {
-            var record = {};
-            for(var j=0; j<fields.length; j++) {
-                var val = x[fields[j]][i];
-                if (trans && trans[j]) {
-                    val = trans[j](val);
-                }
-                record[outnames[j]] = val;
-            }
-            records.push(record);
-        }
-        var res = {header: chain.header || {}, body: records};
-        return res;
-    };
-    MySource.SOURCE_NAME = "MyAssociationSource";
-
-## Creating a Data Source from Scratch
-
-Here's an example of a pair of data sources created from scratch (no assumptions about where the data is coming from).
-
-    var MyDataSourceA = function() {
-        this.baseNumber = {apple: 10, orange:100}
-    };
-    MyDataSourceA.prototype.getData = function(state, fields, outnames, transformations) {
-       return function(chain) {
-           var promise = new Promise(function(resolve, reject) {
-               //overwrite any existing body
-               chain.body = [];
-               for(var i=0; i<state.end-state.start; i++) {
-                   chain.body[i] = {};
-                   chain.body[i][outnames[j]] = this.baseNumber[fields[j]] + i
-                   for(var j=0; j<fields.length; j++) {
-                       if (transformations[j]) {
-                          chain.body[i][outnames[j]] = transformations[j]( chain.body[i][outnames[j]]  );
-                       }
-                    }
-                }
-               resolve(chain);
-           }.bind(this));
-           return promise;
-       }.bind(this);
-    };
-
-    var MyDataSourceB = function() {
-        this.addTo = "a";
-    };
-    MyDataSourceB.prototype.getData = function(state, fields, outnames, transformations) {
-        return function(chain) {
-            var promise = new Promise(function(resolve, reject) {
-                //assume chain body exists
-                for(var i=0; i<chain.body.length; i++) {
-                    for(var j=0; j<fields.length; j++) {
-                        chain.body[i][outnames[j]] = chain.body[i][this.addTo + ":" + fields[j]] + 5
-                        if (transformations[j]) {
-                            chain.body[i][outnames[j]] = transformations[j]( chain.body[i][outnames[j]] );
-                        }
-                    }
-                }
-                resolve(chain);
-            }.bind(this));
-            return promise;
-        }.bind(this);
-    };
-
-If you want to test data retrieve from your data source, it's usually best to create a `Data.Requester` object yourself (which normally is done for you by the LocusZoom object). Here we create a minimal example using the above data sources.
-
-    var ds = new LocusZoom.DataSources();
-    ds.addSource("a", new MyDataSourceA());
-    ds.addSource("b", new MyDataSourceB());
-    var req = new LocusZoom.Data.Requester(ds);
-    req.getData({start:10, end:20}, ["a:apple", "a:orange", "b:apple"]).then(function(x) {
-        console.log("data retrieved:", x);
-    });
- 
