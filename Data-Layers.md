@@ -84,6 +84,17 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 * **`fields`** - *Array*  
   An array of strings that map to valid fields in the [[Data Sources]].  These values will be processed during every request for data so that every data object stored in the Data Layer has each of these values as a named property.  
 
+* **`color`** - *String _or_ Object, Scalable*  
+  A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
+
+* **`selectable`** - *String _or_ Boolean*  
+  Whether elements on a data layer can be selected. Each different data layer type may implement selection differently, but a common pattern is to somehow highlight the element that's been selected and make any tool tip showing for that element permanent (i.e. the tool tip remains visible when the mouse moves off of the element). Can be set to `"one"` for allowing the selection of only one element at a time, `"multiple"` for allowing the selection of arbitrarily many elements at any time, or `false` to disable selection. Default value depends on the data layer.  
+
+* **z_index** - *Number*  
+  An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
+
+### Axes
+
 * **`(x|y)_axis`** - *Object*  
   An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
 
@@ -110,26 +121,30 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
   * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
 
+### Tool Tips
+
 * **`tooltip`** - *Object*  
   An object that defines the content and behavior of a tool tip to be displayed when interacting with elements in the data layer. All data layers render tool tips visually the same way, but each data layer has custom logic to position a tool tip relative to an element.  
 
-  * **`tooltip.html`** - *String*  
-    HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+* **`tooltip.html`** - *String*  
+  HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
 
-  * **`tooltip.closable`** - *Boolean*  
-    Whether a tool tip should render a "close" button in the upper right corner. This is useful when `selectable` is `"multiple"` and the defined selection behavior for a data layer makes tool tip display permanent for selected items. The close button affords the ability to close a tool tip without clearing the selection. By default this is not defined, and therefore close buttons will not be rendered.  
+* **`tooltip.closable`** - *Boolean*  
+  Whether a tool tip should render a "close" button in the upper right corner. This is useful when `selectable` is `"multiple"` and the defined selection behavior for a data layer makes tool tip display permanent for selected items. The close button affords the ability to close a tool tip without clearing the selection. By default this is not defined, and therefore close buttons will not be rendered.  
+
+### Labels
 
 * **`label`** - *Object*  
   An object that defines simple dynamic text labels for elements on a data layer. Labels differ from tool tips in that they are rendered as SVG elements (and thus are a part of the image that persists when downloading the SVG) and that they will render or not independent of any mouse interaction with the element. Labels may also be implemented with logic to attempt to keep adjacent labels from overlapping one another.  
 
-  * **`label.text`** - *String*  
-    Text to render for the label. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a label by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+* **`label.text`** - *String*  
+  Text to render for the label. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a label by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
 
-  * **`label.spacing`** - *Number*  
-    Number of pixels to attempt to fit between labels that are very close to one another. Used when labels are rendered and iterative logic executes to push labels apart that may be overlapping.  
+* **`label.spacing`** - *Number*  
+  Number of pixels to attempt to fit between labels that are very close to one another. Used when labels are rendered and iterative logic executes to push labels apart that may be overlapping.  
 
-  * **`label.filters`** - *Array*  
-    Array of objects that each represent a filter to determine whether a label should render for the element or not. For example:
+* **`label.filters`** - *Array*  
+  Array of objects that each represent a filter to determine whether a label should render for the element or not. For example:
 
 ```javascript
 filters: [
@@ -146,22 +161,13 @@ filters: [
 ]
 ```
 
-    In this example each element is evaluated first on its `height` parameter and then on its `weight` parameter. Only elements with a `height` >= 50 _and_ a `weight` < 200 will have a label rendered.  
+  In this example each element is evaluated first on its `height` parameter and then on its `weight` parameter. Only elements with a `height` >= 50 _and_ a `weight` < 200 will have a label rendered.  
 
-  * **`label.style`** - *Object*  
-    Object describing styles for the label's text element. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
+* **`label.style`** - *Object*  
+  Object describing styles for the label's text element. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
 
-  * **`label.lines.style`** - *Object*  
-    Object describing styles for lines connecting labels to their parent data elements. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
-
-* **`color`** - *String _or_ Object, Scalable*  
-  A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
-
-* **`selectable`** - *String _or_ Boolean*  
-  Whether elements on a data layer can be selected. Each different data layer type may implement selection differently, but a common pattern is to somehow highlight the element that's been selected and make any tool tip showing for that element permanent (i.e. the tool tip remains visible when the mouse moves off of the element). Can be set to `"one"` for allowing the selection of only one element at a time, `"multiple"` for allowing the selection of arbitrarily many elements at any time, or `false` to disable selection. Default value depends on the data layer.  
-
-* **z_index** - *Number*  
-  An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
+* **`label.lines.style`** - *Object*  
+  Object describing styles for lines connecting labels to their parent data elements. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
 
 ## Data Layer Types
 
