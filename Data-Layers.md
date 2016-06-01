@@ -119,6 +119,41 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
   * **`tooltip.closable`** - *Boolean*  
     Whether a tool tip should render a "close" button in the upper right corner. This is useful when `selectable` is `"multiple"` and the defined selection behavior for a data layer makes tool tip display permanent for selected items. The close button affords the ability to close a tool tip without clearing the selection. By default this is not defined, and therefore close buttons will not be rendered.  
 
+* **`label`** - *Object*  
+  An object that defines simple dynamic text labels for elements on a data layer. Labels differ from tool tips in that they are rendered as SVG elements (and thus are a part of the image that persists when downloading the SVG) and that they will render or not independent of any mouse interaction with the element. Labels may also be implemented with logic to attempt to keep adjacent labels from overlapping one another.  
+
+  * **`label.text`** - *String*  
+    Text to render for the label. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a label by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+
+  * **`label.spacing`** - *Number*  
+    Number of pixels to attempt to fit between labels that are very close to one another. Used when labels are rendered and iterative logic executes to push labels apart that may be overlapping.  
+
+  * **`label.filters`** - *Array*  
+    Array of objects that each represent a filter to determine whether a label should render for the element or not. For example:
+
+```javascript
+filters: [
+  {
+    field: "height",
+    operator: ">=",
+    value: 50
+  },
+  {
+    field: "weight",
+    operator: "<",
+    value: 200
+  }
+]
+```
+
+    In this example each element is evaluated first on its `height` parameter and then on its `weight` parameter. Only elements with a `height` >= 50 _and_ a `weight` < 200 will have a label rendered.  
+
+  * **`label.style`** - *Object*  
+    Object describing styles for the label's text element. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
+
+  * **`label.lines.style`** - *Object*  
+    Object describing styles for lines connecting labels to their parent data elements. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
+
 * **`color`** - *String _or_ Object, Scalable*  
   A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
 
