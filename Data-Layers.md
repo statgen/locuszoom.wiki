@@ -17,6 +17,65 @@ panel_id: {
 }
 ```
 
+## Scalable Attributes
+
+Several attributes supported by data layers may be **scalable**, and will be denoted as such. Scalable attributes are those that can be defined statically as a scalar value (string or number), on or more [[Scale Functions]], or a combination thereof.
+
+For example, consider an attribute of an element on a data layer that denotes that elements color, and the use case warrants a color of red all the time:
+
+```javascript
+{
+  color: "#FF0000"
+}
+```
+
+If this is a scalable attribute then we can also use a scale function to alter the color dynamically depending on the data the element represents (e.g. 
+
+```javascript
+{
+  color: {
+    scale_function: "categorical_bin",
+    field: "animal",
+    parameters: {
+      categories: ["dog", "cat", "llama"],
+      values: ["#FF0000","#00FF00","#0000FF"]
+    }
+  },
+}
+```
+
+In this example the color is a single scale function that operates on the value of the `animal` field on the data underlying each rendered element. If an element's data `animal` is "dog", the element's color will resolve to red ("#FF0000").
+
+Finally, scalable attributes can be defined as an array the combines various scale functions to achieve more complex resolution to a single value:
+
+```javascript
+{
+  color: [
+    {
+      scale_function: "if",
+      field: "is_captive",
+      parameters: {
+        field_value: true,
+        then: "#000000"
+      }
+    },
+    {
+      scale_function: "categorical_bin",
+      field: "animal",
+      parameters: {
+        categories: ["dog", "cat", "llama"],
+        values: ["#FF0000","#00FF00","#0000FF"]
+      }
+    },
+    "#999999"
+  ]
+}
+```
+
+When a scalable parameter is defined as an array each element in the array is evaluated in order until a non-null value is found. In the example above each element's `is_captive` value is evaluated first using the `if` scale function which performs a basic conditional match. If the value is true then a string for black ("#000000") is returned and the color has been resolved. If not then the `if` scale function will return `null`, continuing on to the next definition in the array (the same `categorical_bin` scale function shown before). Here, if the `animal` value on an element does not match any of the defined categories then the return will be `null`, and the loop will continue to the last element: "#999999". Since this value is a scalar (string or number, not an object) it will be resolved as the color.
+
+In this way any scalable attribute, such as color, can be defined in terms of arbitrarily many independent data fields for a given element.
+
 ## Supported Attributes - All Data Layers
 
 * **`type`** - *String*  
@@ -51,8 +110,11 @@ panel_id: {
   * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
 
-* **`color`** - *String _or_ Object*  
+* **`color`** - *String _or_ Object, Scalable*  
   A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
+
+* **z_index** - *Number*  
+  An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
 
 ## Data Layer Types
 
@@ -122,10 +184,10 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
 * **`id_field`** - *String*  
   Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
 
-* **`point_size`** - *Number*  
+* **`point_size`** - *Number, Scalable*  
   Size, in square pixels, to render each point in the scatter plot. For example, a square point with a `point_size` of 64 will be an 8x8 square. Defaults to `40`.  
 
-* **`point_shape`** - *String*  
+* **`point_shape`** - *String, Scalable*  
   Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".
 
 * **`selectable`** - *Boolean*  
