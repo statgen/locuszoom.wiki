@@ -29,7 +29,7 @@ For example, consider an attribute of an element on a data layer that denotes th
 }
 ```
 
-If this is a scalable attribute then we can also use a scale function to alter the color dynamically depending on the data the element represents (e.g. 
+If this is a scalable attribute then we can also use a scale function to alter the color dynamically depending on the data the element represents (i.e. a different color depending on the value of a specific field):
 
 ```javascript
 {
@@ -44,7 +44,7 @@ If this is a scalable attribute then we can also use a scale function to alter t
 }
 ```
 
-In this example the color is a single scale function that operates on the value of the `animal` field on the data underlying each rendered element. If an element's data `animal` is "dog", the element's color will resolve to red ("#FF0000").
+In this example the color is a single scale function that operates on the value of the `animal` field on the data underlying each rendered element. If an element's data `animal` is `"dog"`, the element's color will resolve to red (`"#FF0000"`).
 
 Finally, scalable attributes can be defined as an array the combines various scale functions to achieve more complex resolution to a single value:
 
@@ -72,7 +72,7 @@ Finally, scalable attributes can be defined as an array the combines various sca
 }
 ```
 
-When a scalable parameter is defined as an array each element in the array is evaluated in order until a non-null value is found. In the example above each element's `is_captive` value is evaluated first using the `if` scale function which performs a basic conditional match. If the value is true then a string for black ("#000000") is returned and the color has been resolved. If not then the `if` scale function will return `null`, continuing on to the next definition in the array (the same `categorical_bin` scale function shown before). Here, if the `animal` value on an element does not match any of the defined categories then the return will be `null`, and the loop will continue to the last element: "#999999". Since this value is a scalar (string or number, not an object) it will be resolved as the color.
+When a scalable parameter is defined as an array each element in the array is evaluated in order until a non-null value is found. In the example above each element's `is_captive` value is evaluated first using the `if` scale function which performs a basic conditional match. If the value is true then a string for black (`"#000000"`) is returned and the color has been resolved. If not then the `if` scale function will return `null`, continuing on to the next definition in the array (the same `categorical_bin` scale function shown before). Here, if the `animal` value on an element does not match any of the defined categories then the return will be `null`, and the loop will continue to the last element: `"#999999"`. Since this value is a scalar (string or number, not an object) it will be resolved as the color.
 
 In this way any scalable attribute, such as color, can be defined in terms of arbitrarily many independent data fields for a given element.
 
@@ -109,6 +109,15 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 
   * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
+
+* **`tooltip`** - *Object*  
+  An object that defines the content and behavior of a tool tip to be displayed when interacting with elements in the data layer. All data layers render tool tips visually the same way, but each data layer has custom logic to position a tool tip relative to an element.  
+
+  * **`tooltip.html`** - *String*  
+    HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+
+  * **`tooltip.closable`** - *Boolean*  
+    Whether a tool tip should render a "close" button in the upper right corner. This is useful when `selectable` is `"multiple"` and the defined selection behavior for a data layer makes tool tip display permanent for selected items. The close button affords the ability to close a tool tip without clearing the selection. By default this is not defined, and therefore close buttons will not be rendered.  
 
 * **`color`** - *String _or_ Object, Scalable*  
   A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
