@@ -113,6 +113,9 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 * **`color`** - *String _or_ Object, Scalable*  
   A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
 
+* **`selectable`** - *String _or_ Boolean*  
+  Whether elements on a data layer can be selected. Each different data layer type may implement selection differently, but a common pattern is to somehow highlight the element that's been selected and make any tool tip showing for that element permanent (i.e. the tool tip remains visible when the mouse moves off of the element). Can be set to `"one"` for allowing the selection of only one element at a time, `"multiple"` for allowing the selection of arbitrarily many elements at any time, or `false` to disable selection. Default value depends on the data layer.  
+
 * **z_index** - *Number*  
   An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
 
@@ -126,7 +129,7 @@ LocusZoom has the following Data Layer types defined in the core:
 
 ### Genes
 
-The **`genes`** Data Layer type implements a visualization of gene/transcript/exon information. It implements a custom tooltip rendering function to position tooltips (if defined) above or below genes depending on where there is available space (relative to the panel).
+The **`genes`** Data Layer type implements a visualization of gene/transcript/exon information. It implements a custom tool tip rendering function to position tool tips (if defined) above or below genes depending on where there is available space (relative to the panel).
 
 #### Genes-Specific Attributes
 
@@ -145,12 +148,12 @@ The **`genes`** Data Layer type implements a visualization of gene/transcript/ex
 * **`track_vertical_spacing`** - *Number*  
   Vertical space between gene tracks, in pixels, in which nothing will be rendered. Defaults to `10`.  
 
-* **`selectable`** - *Boolean*  
-  Whether genes can be selected. If true will attach onClick handlers to each rendered gene to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
+* **`selectable`** - *See general definition above*  
+  Defaults to `one`.  
 
 ### Line
 
-The **`line`** Data Layer type implements a standard line plot. It implements a custom tooltip rendering function to position a tooltip (if defined) that updates with new values as the mouse moves along the rendered line.
+The **`line`** Data Layer type implements a standard line plot. It implements a custom tool tip rendering function to position a tool tip (if defined) that updates with new values as the mouse moves along the rendered line.
 
 #### Line-Specific Attributes
 
@@ -172,12 +175,12 @@ The **`line`** Data Layer type implements a standard line plot. It implements a 
 * **`hitarea_width`** - *Number*  
   Stroke width (in pixels) to apply to invisible hit area rendered over the line. This hit area is used to detect mouse interaction with the line (instead of the line itself to allow for intuitive mouse behavior when working with a thin or dotted line). Note that a wider hit area may decrease the accuracy of the mouse event's position relative to the line. Defaults to `5`.  
 
-* **`selectable`** - *Boolean*  
-  Whether scatter points can be selected. If true will attach onClick handlers to each rendered point to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
+* **`selectable`** - *See general definition above*  
+  Defaults to `false`, selectability not implemented for this data layer type.  
 
 ### Scatter
 
-The **`scatter`** Data Layer type implements a standard scatter plot. It implements a custom tooltip rendering function to position tooltips (if defined) to the left or right of points depending on where there is available space (relative to the panel).
+The **`scatter`** Data Layer type implements a standard scatter plot. It implements a custom tool tip rendering function to position tool tips (if defined) to the left or right of points depending on where there is available space (relative to the panel).
 
 #### Scatter-Specific Attributes
 
@@ -188,10 +191,13 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
   Size, in square pixels, to render each point in the scatter plot. For example, a square point with a `point_size` of 64 will be an 8x8 square. Defaults to `40`.  
 
 * **`point_shape`** - *String, Scalable*  
-  Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".
+  Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".  
 
-* **`selectable`** - *Boolean*  
-  Whether scatter points can be selected. If true will attach onClick handlers to each rendered point to highlight when clicked and make tooltip display permanent (until clicked again to deselect). Defaults to `true`.  
+* **`color`** - *See general definition above, Scalable*  
+  Defaults to `"#888888"`.  
+
+* **`selectable`** - *See general definition above*  
+  Defaults to `multiple`.  
 
 ## Defining Custom Data Layers
 
