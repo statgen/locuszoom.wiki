@@ -132,6 +132,17 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 * **`tooltip.closable`** - *Boolean*  
   Whether a tool tip should render a "close" button in the upper right corner. This is useful when `selectable` is `"multiple"` and the defined selection behavior for a data layer makes tool tip display permanent for selected items. The close button affords the ability to close a tool tip without clearing the selection. By default this is not defined, and therefore close buttons will not be rendered.  
 
+### Transitions
+
+* **`transition`** - *Object*  
+  An object that defines how data in the data layer should transition when updated. If defined then all data layer types that support transitions will transition updates to data. By default transitions are not defined for any data layer type.  
+
+* **`transition.duration`** - *Number*  
+  Number of milliseconds for the transition to take place. If a transition object is defined in the layout, but this value is not defined, then this will default to `0`.  
+
+* **`transition.ease`** - *String*  
+  Easing method for the transition. See [d3.ease documentation](https://github.com/d3/d3/wiki/Transitions#d3_ease) for information on building easing method strings. If a transition object is defined in the layout, but this value is not defined, then this will default to `"cubic-in-out"`.  
+
 ### Labels
 
 * **`label`** - *Object*  
