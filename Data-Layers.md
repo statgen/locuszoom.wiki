@@ -143,6 +143,7 @@ The data layer layout supports a variety of directives to explicitly describe wh
 
 * **`tooltip.(show|hide)`** - *String or Object*  
   This parameter encodes the logic for whether a tool tip should be shown or hidden for an element depending on its highlighted and/or selected statuses. Define logic in terms of the strings `"highlighted"`, `"unhighlighted"`, `"selected"`, and `"unselected"`. As a simple example: `tooltip: { show: "highlighted", hide: "unhighlighted" }` will show (create) the tool tip when the element is highlighted and hide (destroy) the tool tip when the element is unhighlighted, a status defined by the **`highlighted`** parameter of the data layer.  
+  
   More complex boolean combinations of the four available statuses can be done with an object/array syntax. For example: `tooltip: { show: { or: ["highlighted", "selected"] }, hide: { and: ["unhighlighted","unselected] } }` will ensure that a tool tip is should on any element that is highlighted or selected or both, and ensure that tool tips are not shown for elements that are neither highlighted nor selected. When the internal logic is triggered to interpret these directives relative to an element's status a tool tip will only be shown if its `show` logic resolves to true *and* its `hide` logic resolves to false (e.g. if both `show` and `hide` resolve to true, no tool tip will be shown).  
 
 * **`tooltip.closable`** - *Boolean*  
