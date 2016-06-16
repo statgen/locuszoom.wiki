@@ -87,9 +87,6 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 * **`color`** - *String _or_ Object, Scalable*  
   A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
 
-* **`selectable`** - *String _or_ Boolean*  
-  Whether elements on a data layer can be selected. Each different data layer type may implement selection differently, but a common pattern is to somehow highlight the element that's been selected and make any tool tip showing for that element permanent (i.e. the tool tip remains visible when the mouse moves off of the element). Can be set to `"one"` for allowing the selection of only one element at a time, `"multiple"` for allowing the selection of arbitrarily many elements at any time, or `false` to disable selection. Default value depends on the data layer.  
-
 * **`z_index`** - *Number*  
   An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
 
@@ -144,11 +141,15 @@ The data layer layout supports a variety of directives to explicitly describe wh
 * **`tooltip`** - *Object*  
   An object that defines the content and behavior of a tool tip to be displayed when interacting with elements in the data layer. All data layers render tool tips visually the same way, but each data layer has custom logic to position a tool tip relative to an element.  
 
-* **`tooltip.html`** - *String*  
-  HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+* **`tooltip.(show|hide)`** - *String or Object*  
+  This parameter encodes the logic for whether a tool tip should be shown or hidden for an element depending on its highlighted and/or selected statuses. Define logic in terms of the strings `"highlighted"`, `"unhighlighted"`, `"selected"`, and `"unselected"`. As a simple example: `tooltip: { show: "highlighted", hide: "unhighlighted" }` will show (create) the tool tip when the element is highlighted and hide (destroy) the tool tip when the element is unhighlighted, a status defined by the **`highlighted`** parameter of the data layer.  
+  More complex boolean combinations of the four available statuses can be done with an object/array syntax. For example: `tooltip: { show: { or: ["highlighted", "selected"] }, hide: { and: ["unhighlighted","unselected] } }` will ensure that a tool tip is should on any element that is highlighted or selected or both, and ensure that tool tips are not shown for elements that are neither highlighted nor selected. When the internal logic is triggered to interpret these directives relative to an element's status a tool tip will only be shown if its `show` logic resolves to true *and* its `hide` logic resolves to false (e.g. if both `show` and `hide` resolve to true, no tool tip will be shown).  
 
 * **`tooltip.closable`** - *Boolean*  
-  Whether a tool tip should render a "close" button in the upper right corner. This is useful when `selectable` is `"multiple"` and the defined selection behavior for a data layer makes tool tip display permanent for selected items. The close button affords the ability to close a tool tip without clearing the selection. By default this is not defined, and therefore close buttons will not be rendered.  
+  Whether a tool tip should render a "close" button in the upper right corner. When clicked the tool tip will be destroyed. Subsequent mouse events on an element that would cause a tool tip to be shown will recreate the tool tip. By default this is not defined, and therefore close buttons will not be rendered.  
+
+* **`tooltip.html`** - *String*  
+  HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
 
 ### Transitions
 
