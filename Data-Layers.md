@@ -90,7 +90,7 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 * **`selectable`** - *String _or_ Boolean*  
   Whether elements on a data layer can be selected. Each different data layer type may implement selection differently, but a common pattern is to somehow highlight the element that's been selected and make any tool tip showing for that element permanent (i.e. the tool tip remains visible when the mouse moves off of the element). Can be set to `"one"` for allowing the selection of only one element at a time, `"multiple"` for allowing the selection of arbitrarily many elements at any time, or `false` to disable selection. Default value depends on the data layer.  
 
-* **z_index** - *Number*  
+* **`z_index`** - *Number*  
   An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
 
 ### Axes
@@ -120,6 +120,24 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 
   * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
+
+### Highlight and Select Behavior
+
+LocusZoom data layers support the binding of mouse events to categorize individual data elements as *highlighted* or *selected*. The [[State]] object keeps arrays of element IDs for all highlighted and selected elements on each data layer to be used for further interaction logic. The act of highlighting or selecting an element also applies data element CSS classes that are suffixed (e.g. with `-highlighted` or `-selected`) to denote the status visually.
+
+The data layer layout supports a variety of directives to explicitly describe when the statuses of highlighted and selected are to be applied, or removed, for elements in the data layer:
+
+* **`highlighted`** - *Object*  
+  An object describing when an element's highlighted status should be enabled, disabled or toggled.  
+
+* **`highlighted.(onmouseover|onmouseout|onclick|onctrlclick|onshiftclick|onctrlshiftclick)`** - *String*  
+  A string describing the preferred highlighted status of an element when the given mouse action occurs on it. Supported values are **`"on"`** (ensure the element is highlighted), **`"off"`** (ensure the element is not highlighted), **`"toggle"`** (if the element is highlighted then unhighlight it and vice versa), and **`"toggle_exclusive"`** (if the element is highlighted then unhighlight it and vice versa, and if the new status is highlighted then unhighlight all other elements, enforcing only one highlighted element at a time).  
+
+* **`selected`** - *Object*  
+  An object describing when an element's selected status should be enabled, disabled or toggled.  
+
+* **`selected.(onmouseover|onmouseout|onclick|onctrlclick|onshiftclick|onctrlshiftclick)`** - *String*  
+  A string describing the preferred selected status of an element when the given mouse action occurs on it. Supported values are **`"on"`** (ensure the element is selected), **`"off"`** (ensure the element is not selected), **`"toggle"`** (if the element is selected then unselect it and vice versa), and **`"toggle_exclusive"`** (if the element is selected then unselect it and vice versa, and if the new status is selected then unselect all other elements, enforcing only one selected element at a time).  
 
 ### Tool Tips
 
