@@ -1,4 +1,4 @@
-> [[Home]] ▸ **Plot**
+> [[API Reference|Home]] ▸ **Plot**
 
 # Plot
 
