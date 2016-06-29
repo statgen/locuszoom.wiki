@@ -1,4 +1,4 @@
-# LocusZoom API Reference
+# API Reference
 
 ## Overview
 
