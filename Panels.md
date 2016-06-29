@@ -1,6 +1,6 @@
-> [[API Reference|Home]] ▸ **Panels**
+> [[API Reference|Home]] ▸ [[Plot]] ▸ **Panels**
 
-# Panel
+# Panels
 
 A Panel is a region of a plot, typically occupying the full plot width but only a portion of the vertical space, stacked along the y-axis with other panels.
 
