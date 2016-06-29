@@ -1,27 +1,18 @@
-> [Wiki](Home) ▸ [API Reference](API_Reference) ▸ **Data Layers**
+> [[API Reference|Home]] ▸ [[Plot]] ▸ [[Panels]] ▸ **Data Layers**
 
 # Data Layers
 
-The **`data_layers`** object, defined for a given [[Panel|Panels]], defines Data Layers for that panel by ID. A Data Layer is a representation of data from a single Data Source.
+A data layer is a layer in terms of depth of z-index within a panel for displaying data. It is clipped by the panel's defined clip area and can be one of any supported type. Depending on the type of the data layer it will be able to display different data and support different layout directives.
 
-Example:
+## Data Layer Layout
 
-```javascript
-panel_id: {
-  data_layers:
-    data_layer_id: {
-      ...
-    },
-    ...
-  }
-}
-```
+A data layer's **layout** is a serializable object that describes every customizable feature of a LocusZoom plot with nested values. It should only ever contain scalar values, arrays, and objects - no functions!
 
-## Scalable Attributes
+### Scalable Layout Directives
 
-Several attributes supported by data layers may be **scalable**, and will be denoted as such. Scalable attributes are those that can be defined statically as a scalar value (string or number), on or more [[Scale Functions]], or a combination thereof.
+Several directives supported by data layers may be **scalable**, and will be denoted as such. Scalable directives are those that can be defined statically as a scalar value (string or number), on or more [[Scale Functions]], or a combination thereof.
 
-For example, consider an attribute of an element on a data layer that denotes that elements color, and the use case warrants a color of red all the time:
+For example, consider an directive of an element on a data layer that denotes that elements color, and the use case warrants a color of red all the time:
 
 ```javascript
 {
@@ -29,7 +20,7 @@ For example, consider an attribute of an element on a data layer that denotes th
 }
 ```
 
-If this is a scalable attribute then we can also use a scale function to alter the color dynamically depending on the data the element represents (i.e. a different color depending on the value of a specific field):
+If this is a scalable directive then we can also use a scale function to alter the color dynamically depending on the data the element represents (i.e. a different color depending on the value of a specific field):
 
 ```javascript
 {
@@ -46,7 +37,7 @@ If this is a scalable attribute then we can also use a scale function to alter t
 
 In this example the color is a single scale function that operates on the value of the `animal` field on the data underlying each rendered element. If an element's data `animal` is `"dog"`, the element's color will resolve to red (`"#FF0000"`).
 
-Finally, scalable attributes can be defined as an array the combines various scale functions to achieve more complex resolution to a single value:
+Finally, scalable directives can be defined as an array the combines various scale functions to achieve more complex resolution to a single value:
 
 ```javascript
 {
@@ -74,9 +65,9 @@ Finally, scalable attributes can be defined as an array the combines various sca
 
 When a scalable parameter is defined as an array each element in the array is evaluated in order until a non-null value is found. In the example above each element's `is_captive` value is evaluated first using the `if` scale function which performs a basic conditional match. If the value is true then a string for black (`"#000000"`) is returned and the color has been resolved. If not then the `if` scale function will return `null`, continuing on to the next definition in the array (the same `categorical_bin` scale function shown before). Here, if the `animal` value on an element does not match any of the defined categories then the return will be `null`, and the loop will continue to the last element: `"#999999"`. Since this value is a scalar (string or number, not an object) it will be resolved as the color.
 
-In this way any scalable attribute, such as color, can be defined in terms of arbitrarily many independent data fields for a given element.
+In this way any scalable directive, such as color, can be defined in terms of arbitrarily many independent data fields for a given element.
 
-## Supported Attributes - All Data Layers
+### Supported Layout Directives - All Data Layer Types
 
 * **`type`** - *String*  
   The name of a defined `DataLayer` class. LocusZoom Core comes pre-supplied with several types of Data Layers already defined and provides an API to create custom Data Layers as needed. See [Data Layer Types](#data-layer-types) for more details.  
@@ -90,7 +81,7 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
 * **`z_index`** - *Number*  
   An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
 
-### Axes
+#### Axes
 
 * **`(x|y)_axis`** - *Object*  
   An object that attaches a data field to an axis and sets limits on the range of the data displayed.  
@@ -118,7 +109,7 @@ In this way any scalable attribute, such as color, can be defined in terms of ar
   * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
 
-### Highlight and Select Behavior
+#### Highlight and Select Behavior
 
 LocusZoom data layers support the binding of mouse events to categorize individual data elements as *highlighted* or *selected*. The [[State]] object keeps arrays of element IDs for all highlighted and selected elements on each data layer to be used for further interaction logic. The act of highlighting or selecting an element also applies data element CSS classes that are suffixed (e.g. with `-highlighted` or `-selected`) to denote the status visually.
 
@@ -136,7 +127,7 @@ The data layer layout supports a variety of directives to explicitly describe wh
 * **`selected.(onmouseover|onmouseout|onclick|onctrlclick|onshiftclick|onctrlshiftclick)`** - *String*  
   A string describing the preferred selected status of an element when the given mouse action occurs on it. Supported values are **`"on"`** (ensure the element is selected), **`"off"`** (ensure the element is not selected), **`"toggle"`** (if the element is selected then unselect it and vice versa), and **`"toggle_exclusive"`** (if the element is selected then unselect it and vice versa, and if the new status is selected then unselect all other elements, enforcing only one selected element at a time).  
 
-### Tool Tips
+#### Tool Tips
 
 * **`tooltip`** - *Object*  
   An object that defines the content and behavior of a tool tip to be displayed when interacting with elements in the data layer. All data layers render tool tips visually the same way, but each data layer has custom logic to position a tool tip relative to an element.  
@@ -158,9 +149,9 @@ The data layer layout supports a variety of directives to explicitly describe wh
   Whether a tool tip should render a "close" button in the upper right corner. When clicked the tool tip will be destroyed. Subsequent mouse events on an element that would cause a tool tip to be shown will recreate the tool tip. By default this is not defined, and therefore close buttons will not be rendered.  
 
 * **`tooltip.html`** - *String*  
-  HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+  HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` directive can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
 
-### Transitions
+#### Transitions
 
 * **`transition`** - *Object*  
   An object that defines how data in the data layer should transition when updated. If defined then all data layer types that support transitions will transition updates to data. By default transitions are not defined for any data layer type.  
@@ -171,13 +162,13 @@ The data layer layout supports a variety of directives to explicitly describe wh
 * **`transition.ease`** - *String*  
   Easing method for the transition. See [d3.ease documentation](https://github.com/d3/d3/wiki/Transitions#d3_ease) for information on building easing method strings. If a transition object is defined in the layout, but this value is not defined, then this will default to `"cubic-in-out"`.  
 
-### Labels
+#### Labels
 
 * **`label`** - *Object*  
   An object that defines simple dynamic text labels for elements on a data layer. Labels differ from tool tips in that they are rendered as SVG elements (and thus are a part of the image that persists when downloading the SVG) and that they will render or not independent of any mouse interaction with the element. Labels may also be implemented with logic to attempt to keep adjacent labels from overlapping one another.  
 
 * **`label.text`** - *String*  
-  Text to render for the label. Any data fields that are present in the data layer's `fields` attribute can be resolved to element-specific values inside a label by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
+  Text to render for the label. Any data fields that are present in the data layer's `fields` directive can be resolved to element-specific values inside a label by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
 
 * **`label.spacing`** - *Number*  
   Number of pixels to attempt to fit between labels that are very close to one another. Used when labels are rendered and iterative logic executes to push labels apart that may be overlapping.  
@@ -208,7 +199,7 @@ filters: [
 * **`label.lines.style`** - *Object*  
   Object describing styles for lines connecting labels to their parent data elements. Conforms to the [d3 standard style object specification](https://github.com/mbostock/d3/wiki/Selections#style).  
 
-## Data Layer Types
+### Data Layer Types
 
 LocusZoom has the following Data Layer types defined in the core:
 
@@ -216,11 +207,11 @@ LocusZoom has the following Data Layer types defined in the core:
 * [Line](#line)
 * [Scatter](#scatter)
 
-### Genes
+#### Genes
 
 The **`genes`** Data Layer type implements a visualization of gene/transcript/exon information. It implements a custom tool tip rendering function to position tool tips (if defined) above or below genes depending on where there is available space (relative to the panel).
 
-#### Genes-Specific Attributes
+##### Genes-Specific Directives
 
 * **`label_font_size`** - *Number*  
   Font size (letter height) in pixels for each gene's label. Defaults to `12`.  
@@ -240,11 +231,11 @@ The **`genes`** Data Layer type implements a visualization of gene/transcript/ex
 * **`selectable`** - *See general definition above*  
   Defaults to `one`.  
 
-### Line
+#### Line
 
 The **`line`** Data Layer type implements a standard line plot. It implements a custom tool tip rendering function to position a tool tip (if defined) that updates with new values as the mouse moves along the rendered line.
 
-#### Line-Specific Attributes
+##### Line-Specific Directives
 
 * **`interpolate`** - *String*  
   Interpolation mode for the line to be applied to the line directly using d3's `interpolate()` method (documentation [here](https://github.com/d3/d3/wiki/SVG-Shapes#line_interpolate)). Defaults to `linear`.  
@@ -267,11 +258,11 @@ The **`line`** Data Layer type implements a standard line plot. It implements a 
 * **`selectable`** - *See general definition above*  
   Defaults to `false`, selectability not implemented for this data layer type.  
 
-### Scatter
+#### Scatter
 
 The **`scatter`** Data Layer type implements a standard scatter plot. It implements a custom tool tip rendering function to position tool tips (if defined) to the left or right of points depending on where there is available space (relative to the panel).
 
-#### Scatter-Specific Attributes
+##### Scatter-Specific Directives
 
 * **`id_field`** - *String*  
   Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
@@ -287,7 +278,3 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
 
 * **`selectable`** - *See general definition above*  
   Defaults to `multiple`.  
-
-## Defining Custom Data Layers
-
-...
