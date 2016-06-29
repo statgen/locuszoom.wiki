@@ -1,22 +1,113 @@
-> [Wiki](Home) ▸ [API Reference](API-Reference) ▸ **Panels**
+> [[API Reference|Home]] ▸ **Panels**
 
-# Panels
+# Panel
 
-The **`panels`** object in a `layout` defines panels, by ID, for the LocusZoom plot. A Panel is a division of the overall plot with its own geometry. Panels can have arbitrarily many [[Data Layers]], and Panels are responsible for rendering axes and any UI elements that apply to all Data Layers contained within.
+A Panel is a region of a plot, typically occupying the full plot width but only a portion of the vertical space, stacked along the y-axis with other panels.
+
+## Panel Methods
+
+Panel objects can be accessed through a plot object by id within the `panels` object. For instance, a panel with an id of "foo" could be accessed from the plot object by `plot.panels.foo`. Supported panel methods are:
+
+* **`panel.addDataLayer(layout)`**  
+  Add a new data layer with the data layer layout (*object*) provided. Will automatically add at the top (depth/z-index) of the panel unless explicitly directed differently in the layout provided.  
+
+* **`panel.setDimensions([width, height])`**  
+  Set the dimensions for the panel. If passed with no arguments will calculate optimal size based on layout directives and the available area within the plot. If passed discrete width (*number*) and height (*number*) will attempt to resize the panel to them, but may be limited by minimum dimensions defined on the plot or panel.  
+
+## Panel Widgets
+
+Panels have a few widgets for various special use cases.
+
+#### Panel Curtain
+
+The panel curtain, like the plot curtain is an HTML overlay that obscures the entire panel. It can be styled arbitrarily and display arbitrary messages. It is useful for reporting error messages visually to an end user when the error renders the panel unusable.
+
+Use the curtain by invoking the following methods:
+
+* **`panel.curtain.show([content[, css]])`**  
+  Generate the curtain. Any content (*string*) argument passed will be displayed in the curtain as raw HTML. CSS (*object*) can be passed which will apply styles to the curtain and its content.  
+
+* **`panel.curtain.update([content[, css]])`**  
+  Update the content and css of the curtain that's currently being shown. This method also adjusts the size and positioning of the curtain to ensure it still covers the entire panel with no overlap.  
+
+* **`panel.curtain.hide()`**  
+  Remove the curtain.  
+
+#### Panel Loader
+
+The panel loader is a small HTML overlay that appears in the lower left corner of the panel. It cannot be styled arbitrarily but can show a custom message and show a minimalist loading bar that can be updated to specific completion percentages or be animated.
+
+Use the loader by invoking the following methods:
+
+* **`panel.loader.show([content]])`**  
+  Generate the loader. Any content (*string*) argument passed will be displayed in the string as raw HTML. If no content is supplied the message in the loader will default to `"Loading..."`  
+
+* **`panel.loader.update([content[, percent]])`**  
+  Update the content (*string*) and, optionally, the percent (*number*) complete of the loader that's currently being shown. This method also adjusts the positioning of the loader to ensure it still appears in the lower left corner of the panel. Percents will automatically be limited to a range of 1 to 100 and, if passed, will stop all animations in progress.  
+
+* **`panel.loader.setPercentCompleted(percent)`**  
+  Sets the loading bar in the loader to precentage width equal to the percent (*number*) value passed. Percents will automatically be limited to a range of 1 to 100. Will stop all animations in progress.  
+
+* **`panel.loader.animate()`**  
+  Adds a class to the loading bar that makes it loop infinitely in a loading animation.  
+
+* **`panel.loader.hide()`**  
+  Remove the loader.
+
+## Panel Events and Hooks
+
+There are several events that a LocusZoom panel can "emit" when appropriate and LocusZoom supports registering "hooks" for these events which are essentially custom functions intended to fire at certain times.
+
+The following panel-level events are currently supported:
+
+* `layout_changed` - context: panel  
+  Any aspect of the panel's layout (including dimensions or state) has changed.  
+
+* `data_requested` - context: panel  
+  A request for new data from any data source used in the panel has been made.  
+
+* `data_rendered` - context: panel  
+  Data from a request has been received and rendered in the panel.  
+
+* `element_clicked` - context: element
+  A data element in any of the panel's data layers has been clicked.
+
+To register a hook for any of these events use the panel's **`on()`** method like so:
+
+```javascript
+var plot = LocusZoom.populate(selector, data_sources, layout);
+var panel = plot.addPanel(panel_layout);
+panel.on("data_requested", function(){
+  console.log("data requested for LocusZoom panel" + this.id);
+});
+panel.on("data_rendered", function(){
+  console.log("data rendered for LocusZoom panel" + this.id);
+});
+```
+
+In the above example we log to the console a message containing the panel's ID whenever data is requested and subsequently rendered.
+
+There can be arbitrarily many functions registered to the same event. They will be executed in then order they were registered. The `this` context bound to each event hook function is dependent on the type of event, as denoted above. For example, when `data_requested` is emitted the context for `this` in the event hook will be the panel itself, but when `element_clicked` is emitted the context for `this` in the event hook will be the element that was clicked.
+
+## Panel Layout
+
+A panel's **layout** is a serializable object that describes every customizable feature of the panel with nested values. It should only ever contain scalar values, arrays, and objects - no functions!
 
 Example:
 
 ```javascript
-var layout = {
-  panels:
-    panel_1: { ... },
-    panel_2: { ... },
+var panel_layout = {
+  id: "panel1",
+  width: 100,
+  height: 100,
+  data_layers: [
     ...
-  }
+  ],
+  ...
 }
 ```
 
-## Supported Attributes
+### Supported Layout Directives
 
 * **`width`** - *Number*  
   Discrete width, in pixels, of the panel. Subject to being limited by **`panel.min_width`**.  
@@ -154,7 +245,7 @@ x: {
   * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
     Transformation string to apply to the tick label. See [SVG transform documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) for supported syntax.  
 
-### Controls
+#### Controls
 
 * **`controls`** - *Object*  
   The controls element provides panel-wide information and UI elements in an HTML element that appears at the top right corner of the panel, partially transparent, when the mouse is over the plot. As the mouse hovers over elements within the controls panel they become opaque. The following parameters for the panel controls element are supported:
@@ -168,7 +259,7 @@ x: {
   * **`controls.remove`** - *Boolean*  
     Whether to show a button denoted `×` which, when clicked, will remove the panel from the plot. Defaults to `true`.  
 
-### Data Layers
+#### Data Layers
 
 * **`data_layers`** - *Object*  
-  An object describing all Data Layers in the Panel. For more information see [[Data Layers]].
+  An array of objects wherein each object is a [[Data Layer Layout|Data Layers#data-layer-layout]] object. For more information see [[Data Layers]].
