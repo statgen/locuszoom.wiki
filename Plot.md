@@ -8,20 +8,60 @@ A Plot is a complete LocusZoom instance. It is the value returned from `LocusZoo
 
 Once a plot has been created (e.g. the value returned from `LocusZoom.populate()` there are various supported methods for interacting with the plot:
 
-* **`addPanel(layout)`**  
+* **`plot.addPanel(layout)`**  
   Add a new panel with the panel layout (*object*) provided. Will automatically update the dimensions of the plot to accommodate the new panel.  
 
-* **`removePanel(id)`**  
+* **`plot.removePanel(id)`**  
   Remove a panel by ID (*string*). Will automatically update the dimensions of the plot to account for the panel's removal.  
 
-* **`setDimensions([width, height])`**  
+* **`plot.setDimensions([width, height])`**  
   Set the total dimensions for the plot. If passed with no arguments will calculate optimal size based on layout directives and the available area on the page. If passed discrete width (*number*) and height (*number*) will attempt to resize the plot to them, but may be limited by minimum dimensions defined on the plot or panels.  
 
-* **`applyState(state)`**  
+* **`plot.applyState(state)`**  
   Accepts a state (*object*) to be applied to the plot's layout. Properties of the state argument are merged with the existing state on the plot. This triggers requests to get new data for the updated state values across all panels and emits a `data_requested` event.  
 
-* **`refresh()`**  
+* **`plot.refresh()`**  
   Shortcut to apply an empty state object with `applyState`. In other words this triggers a call to request all data for the plot using all existing state values, essentially re-requesting and re-rendering all existing data.  
+
+## Plot Widgets
+
+Plots have a few widgets for various special use cases.
+
+#### Plot Curtain
+
+The plot curtain is an HTML overlay that obscures the entire plot. It can be styled arbitrarily and display arbitrary messages. It is useful for reporting error messages visually to an end user when the error renders the plot unusable.
+
+Use the curtain by invoking the following methods:
+
+* **`plot.curtain.show([content[, css]])`**  
+  Generate the curtain. Any content (*string*) argument passed will be displayed in the curtain as raw HTML. CSS (*object*) can be passed which will apply styles to the curtain and its content.  
+
+* **`plot.curtain.update([content[, css]])`**  
+  Update the content and css of the curtain that's currently being shown. This method also adjusts the size and positioning of the curtain to ensure it still covers the entire plot with no overlap.  
+
+* **`plot.curtain.hide()`**  
+  Remove the curtain.  
+
+#### Plot Loader
+
+The plot loader is a small HTML overlay that appears in the lower left corner of the plot. It cannot be styled arbitrarily but can show a custom message and show a minimalist loading bar that can be updated to specific completion percentages or be animated.
+
+Use the loader by invoking the following methods:
+
+* **`plot.loader.show([content]])`**  
+  Generate the loader. Any content (*string*) argument passed will be displayed in the string as raw HTML. If no content is supplied the message in the loader will default to `"Loading..."`  
+
+* **`plot.loader.update([content[, percent]])`**  
+  Update the content (*string*) and, optionally, the percent (*number*) complete of the loader that's currently being shown. This method also adjusts the positioning of the loader to ensure it still appears in the lower left corner. Percents will automatically be limited to a range of 1 to 100 and, if passed, will stop all animations in progress.  
+
+* **`plot.loader.setPercentCompleted(percent)`**  
+  Sets the loading bar in the loader to precentage width equal to the percent (*number*) value passed. Percents will automatically be limited to a range of 1 to 100. Will stop all animations in progress.  
+
+* **`plot.loader.animate()`**  
+  Adds a class to the loading bar that makes it loop infinitely in a loading animation.  
+
+* **`plot.loader.hide()`**  
+  Remove the loader.
 
 ## Plot Events and Hooks
 
