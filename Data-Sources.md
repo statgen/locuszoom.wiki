@@ -1,4 +1,6 @@
-# LocusZoom Data Source Overview
+> [[API Reference|Home]] ▸ **Data Sources**
+
+# Data Sources
 
 LocusZoom is designed to pull together data from different data sources and merge it together before plotting. LocusZoom is initialized with a `DataSources` object which contains a collection of `DataSource` objects with a unique namespace string. These `DataSource` objects are typically pulled from the `KnownDataSources` collection. Data retrieval is managed by the `DataRequestor` object internally within the LocusZoom object.
 
