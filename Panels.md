@@ -245,6 +245,33 @@ x: {
   * **`axes.{x|y1|y2}.ticks[t].transform`** - *String*  
     Transformation string to apply to the tick label. See [SVG transform documentation](https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/transform) for supported syntax.  
 
+* **`interaction`** - *Object*  
+  An object that defines which interaction behaviors (e.g. panning and zooming) are enabled and how those interactions are linked between panels.  
+
+  * **`interaction.drag_background_to_pan`** - *Boolean*  
+    Whether clicking and dragging the panel's background should move (pan) the panel horizontally along the x axis  
+
+  * **`interaction.scroll_to_zoom`** - *Boolean*  
+    Whether scrolling the mouse wheel when hovering over the panel should zoom the panel relative to the x axis (scroll up to zoom in, scroll down to zoom out)  
+
+  * **`interaction.drag_x_ticks_to_scale`** - *Boolean*  
+    Whether ticks on the x axis should have drag enabled on them to allow moving (panning) along the x axis with click+drag or scaling the x axis with shift+click+drag  
+
+  * **`interaction.drag_y1_ticks_to_scale`** - *Boolean*  
+    Whether ticks on the y1 axis should have drag enabled on them to allow moving (panning) along the y1 axis with click+drag or scaling the y1 axis with shift+click+drag  
+
+  * **`interaction.drag_y2_ticks_to_scale`** - *Boolean*  
+    Whether ticks on the y2 axis should have drag enabled on them to allow moving (panning) along the y2 axis with click+drag or scaling the y2 axis with shift+click+drag  
+
+  * **`interaction.x_linked`** - *Boolean*  
+    Whether any interactions on this panel that affect the x axis should be broadcast to other x-linked panels  
+
+  * **`interaction.y1_linked`** - *Boolean*  
+    Whether any interactions on this panel that affect the y1 axis should be broadcast to other y1-linked panels  
+
+  * **`interaction.y2_linked`** - *Boolean*  
+    Whether any interactions on this panel that affect the y2 axis should be broadcast to other y2-linked panels  
+
 #### Controls
 
 * **`controls`** - *Object*  
