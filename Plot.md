@@ -148,23 +148,15 @@ var layout = {
   Whether and the LocusZoom plot should automatically resize itself to fill the width of its containing element while maintaining its aspect ratio. When set to true, as the containing element of a plot changes size (e.g. when the browser window is resized, mobile device is flipped portrait/landscape, etc.) the plot will, in most browser environments, automatically detect the change and redraw the plot to fill the newly available width while maintaining the existing plot aspect ratio (within the bounds set by the layout minimums). Defaults to `true`.  
   **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
 
-#### Controls
+#### Complex Object Layout Directives
 
-* **`controls`** - *Object*  
-  The controls element provides plot-wide information and UI elements in an HTML element that appears below the plot itself. The following parameters for the controls element are supported:
-
-  * **`controls.show`** - *String: "always", "onmouseover", or null/false*  
-    When to show the controls element. Set to `always` to display the controls element at all times, set to `onmouseover` to only show the controls element when the mouse is over the plot, and set to `null` or `false` to prevent the controls element from being rendered.  
-
-  * **`controls.hide_delay`** - *Number*  
-    Number of milliseconds to set for a timeout to hide the controls element when the mouse exits the plot. Only applies when `controls.show` is set to `onmouseover`. Defaults to `300`.  
-
-#### State
+The following layout directives may be arbitrarily complex so have been broken out to their own pages.
 
 * **`state`** - *Object*  
-  The state contains information describing the current parameters used to query/filter data and current selections and/or customizations by the end user. For more information see [[State]].
+  The [[State]] object. The state contains information describing the current parameters used to query/filter data and current selections and/or customizations by the end user.
 
-#### Panels
+* **`dashboard`** - *Object*  
+  A [[Dashboard|Dashboards]] layout object. Will be automatically displayed permanently above the plot if defined with components. 
 
-* **`panels`** - *Object*  
-  An object describing all Panels in the plot. For more information see [[Panels]].
+* **`panels`** - *Array*  
+  An array of [[Panels]] objects. Will automatically be rendered vertically in the order defined here excepting where panel layout defines a `y_index` value.
