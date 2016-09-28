@@ -1,6 +1,6 @@
 > [[API Reference|Home]] ▸ **Data Layer**
 
-# Data Layers
+# Data Layer
 
 A data layer is a layer in terms of depth of z-index within a panel for displaying data. It is clipped by the panel's defined clip area and can be one of any supported type. Depending on the type of the data layer it will be able to display different data and support different layout directives.
 
