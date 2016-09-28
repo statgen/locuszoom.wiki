@@ -144,11 +144,8 @@ var layout = {
 * **`panel_boundaries`** - *Boolean*  
   Whether or not to show draggable boundary elements between panels when the mouse is over the plot that allow for a user to adjust the heights of panels on an individual basis. Defaults to `true`.  
 
-* **`resizable`** - *String: "manual", "responsive", or null/false*  
-  Whether and how a LocusZoom plot can be automatically resized.  
-  * `"manual"` - Provide a resize handle in the lower right corner of the plot that can be dragged by the user to resize the plot arbitrarily  
-  * `"responsive"` - Attempt to expand the plot to fill 100% of the available width of the containing element at all times. Attach a namespaced `window.resize` event listener to automatically resize the plot as resizing the browser window changes the available width in the containing element. **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
-  * `false` / `null` - Do not allow resizing of the plot.  
+* **`responsive_resize`** - *Boolean*  
+  Whether and the LocusZoom plot should automatically resize itself to fill the width of its containing element while maintaining its aspect ratio. When set to true, as the containing element of a plot changes size (e.g. when the browser window is resized, mobile device is flipped portrait/landscape, etc.) the plot will, in most browser environments, automatically detect the change and redraw the plot to fill the newly available width while maintaining the existing plot aspect ratio (within the bounds set by the layout minimums). **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
 
 #### Controls
 
