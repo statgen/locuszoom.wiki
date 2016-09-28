@@ -156,7 +156,7 @@ The following layout directives may be arbitrarily complex so have been broken o
   The [[State]] object. The state contains information describing the current parameters used to query/filter data and current selections and/or customizations by the end user.
 
 * **`dashboard`** - *Object*  
-  A [[Dashboard|Dashboards]] layout object. Will be automatically displayed permanently above the plot if defined with components. 
+  A [[Dashboard]] layout object. Will be automatically displayed permanently above the plot if defined with components. 
 
 * **`panels`** - *Array*  
   An array of [[Panels]] objects. Will automatically be rendered vertically in the order defined here excepting where panel layout defines a `y_index` value.
