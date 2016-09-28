@@ -32,7 +32,7 @@ dashboard: {
 ### Supported Layout Directives
 
 * **`components`** - *Array*  
-  Array of [[Component layout objects|Dashboard#dashboard_component_types]].
+  Array of [[Component layout objects|Dashboard#dashboard-component-types]].
 
 ### Default Dashboard Component Layout Directives
 
