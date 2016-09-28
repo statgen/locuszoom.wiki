@@ -1,4 +1,4 @@
-> [[API Reference|Home]] ▸ [[Plot]] ▸ **Panel**
+> [[API Reference|Home]] ▸ **Panel**
 
 # Panel
 
@@ -280,21 +280,10 @@ x: {
   * **`interaction.y2_linked`** - *Boolean*  
     Whether any interactions on this panel that affect the y2 axis should be broadcast to other y2-linked panels  
 
-#### Controls
+### Complex Object Layout Directives
 
-* **`controls`** - *Object*  
-  The controls element provides panel-wide information and UI elements in an HTML element that appears at the top right corner of the panel, partially transparent, when the mouse is over the plot. As the mouse hovers over elements within the controls panel they become opaque. The following parameters for the panel controls element are supported:
+* **`dashboard`** - *Object*  
+  A [[Dashboard layout|Dashboard#dashboard-layout]] object. Will be automatically displayed as a mouse-enabled overlay along the top of the panel if defined with components.
 
-  * **`controls.description`** - *Boolean*  
-    Whether to show a button denoted `?` which, when clicked, will toggle the appearance of an overlay element containing the panel's `description` parameter (rendered as HTML). Defaults to `true`.  
-
-  * **`controls.reposition`** - *Boolean*  
-    Whether to show a buttons denoted `▴` and `▾` which, when clicked, will move the panel up or down in terms of its `y_index`. A "move up" button will still be visible but will be automatically disabled if the panel is at the top of the stack, and the same behavior applies to the "move down" button when the panel is at the bottom of the stack. Defaults to `true`.  
-
-  * **`controls.remove`** - *Boolean*  
-    Whether to show a button denoted `×` which, when clicked, will remove the panel from the plot. Defaults to `true`.  
-
-#### Data Layers
-
-* **`data_layers`** - *Object*  
-  An array of objects wherein each object is a [[Data Layer Layout|Data Layers#data-layer-layout]] object. For more information see [[Data Layers]].
+* **`data_layers`** - *Array*  
+  An array of [[Data Layer layout|Data Layer#data-layer-layout]] objects. Will automatically be rendered bottom-to-top (in terms of page depth) in the order defined here excepting where data layer layout defines a `z_index` value.
