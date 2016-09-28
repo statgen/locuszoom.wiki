@@ -1,4 +1,4 @@
-> [[API Reference|Home]] ▸ [[Plot]] ▸ [[Panels]] ▸ **Data Layers**
+> [[API Reference|Home]] ▸ **Data Layer**
 
 # Data Layers
 
