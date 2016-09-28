@@ -6,7 +6,7 @@ A Plot is a complete LocusZoom instance. It is the value returned from `LocusZoo
 
 ## Plot Methods
 
-Once a plot has been created (e.g. the value returned from `LocusZoom.populate()` there are various supported methods for interacting with the plot:
+Once a plot has been created (e.g. the value returned from `LocusZoom.populate()`) there are various supported methods for interacting with it:
 
 * **`plot.addPanel(layout)`**  
   Add a new panel with the panel layout (*object*) provided. Will automatically update the dimensions of the plot to accommodate the new panel.  
