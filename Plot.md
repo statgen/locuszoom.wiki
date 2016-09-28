@@ -159,4 +159,4 @@ The following layout directives may be arbitrarily complex so have been broken o
   A [[Dashboard]] layout object. Will be automatically displayed permanently above the plot if defined with components. 
 
 * **`panels`** - *Array*  
-  An array of [[Panels]] objects. Will automatically be rendered vertically in the order defined here excepting where panel layout defines a `y_index` value.
+  An array of [[Panel]] objects. Will automatically be rendered vertically in the order defined here excepting where panel layout defines a `y_index` value.
