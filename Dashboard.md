@@ -177,7 +177,7 @@ Special version of the generic [Menu](#menu) component used for managing a list 
 ```javascript
 {
   type: "covariates_model",
-  button_html: "Menu"
+  button_html: "Model",
   button_title: "Description to show on mouse over",
   position: "left"
 }
