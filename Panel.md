@@ -14,6 +14,17 @@ Panel objects can be accessed through a plot object by id within the `panels` ob
 * **`panel.setDimensions([width, height])`**  
   Set the dimensions for the panel. If passed with no arguments will calculate optimal size based on layout directives and the available area within the plot. If passed discrete width (*number*) and height (*number*) will attempt to resize the panel to them, but may be limited by minimum dimensions defined on the plot or panel.  
 
+* **`panel.addBasicLoader(show_immediately)`**  
+  Attach an animated loader to the panel that appears whenever data is requested and clears whenever new data is rendered. Accepts the argument `show_immediately` (*boolean*, defaults to true) which determines whether the animated loader should be shown right away. Being the most common use case for a loader this is merely a shortcut that effectively does this:  
+
+```javascript
+if (show_immediately){ panel.loader.show("Loading...").animate(); }
+panel.on("data_requested", function(){ panel.loader.show("Loading...").animate(); }.bind(panel));
+panel.on("data_rendered", function(){ panel.loader.hide(); }.bind(panel));
+```
+
+  For finer-grain control over loaders for a given panel see [Panel Loader](Panel#panel-loader) and [Panel Events and Hooks](Panel#panel-events-and-hooks).  
+
 ## Panel Widgets
 
 Panels have a few widgets for various special use cases.
