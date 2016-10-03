@@ -141,6 +141,12 @@ var layout = {
 * **`min_height`** - *Number*  
   Minimum discrete height, in pixels, allowable for the LocusZoom plot. May automatically increase based on **`panels.{$panel_id}.min_height`** and **`panels.{$panel_id}.proportional_height`** for each **`$panel_id`**.  
 
+* **`min_region_scale`** - *Number*
+  Minimum allowable domain, in bases, for the x dimension of any panels whose x dimension resembles a genomic region (e.g. connected to `state.start` and `state.end`). Enforced by all actions that can reduce the x domain of a child panel, including zoom interactions. Effective default is 1.  
+
+* **`max_region_scale`** - *Number*
+  Maximum allowable domain, in bases, for the x dimension of any panels whose x dimension resembles a genomic region (e.g. connected to `state.start` and `state.end`). Enforced by all actions that can expand the x domain of a child panel, including zoom interactions. Effective default is infinity.  
+
 * **`panel_boundaries`** - *Boolean*  
   Whether or not to show draggable boundary elements between panels (when the mouse is near a boundary between panels or the bottom of the plot) that allow for a user to adjust the heights of panels on an individual basis. Also shows a plot-level resize handle in the lower right corner of the plot when the mouse is in that area. Defaults to `true`.  
 
