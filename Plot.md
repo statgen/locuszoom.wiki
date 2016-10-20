@@ -107,20 +107,22 @@ Example:
 var layout = {
   width: 500,
   height: 500,
-  panels: {
-    positions: {
+  panels: [
+    {
+      id: "panel_1",
       origin: { x: 0, y: 0 },
       width: 500,
       height: 250,
-      data_layers: {
-         positions:
-           type: "scatter",
-           ...
-         }
-      }
+      data_layers: [
+        {
+          id: "data_layer_1",
+          type: "scatter",
+          ...
+        }
+      ]
     },
     ...
-  }
+  ]
 };
 ```
 
@@ -133,7 +135,7 @@ var layout = {
   Discrete height, in pixels, of the LocusZoom plot. Must be non-zero. Subject to being limited by **`min_height`**. 
 
 * **`aspect_ratio`** - *Number*  
-  Aspect ratio for the LocusZoom plot expressed as the evaluation of the plot's width divided by it's height (e.g. an aspect ratio of 8:5 would be `1.6`). Must be non-zero.  
+  Aspect ratio for the LocusZoom plot expressed as the evaluation of the plot's width divided by it's height (e.g. an aspect ratio of 8:5 would be `1.6`). Must be non-zero, but can be left undefined (to be automatically generated from dimensions).  
 
 * **`min_width`** - *Number*  
   Minimum discrete width, in pixels, allowable for the LocusZoom plot. May automatically increase to the greatest **`panels.{$panel_id}.min_width`** for each **`$panel_id`**.  
@@ -166,3 +168,44 @@ The following layout directives may be arbitrarily complex so have been broken o
 
 * **`panels`** - *Array*  
   An array of [[Panel]] objects. Will automatically be rendered vertically in the order defined here excepting where panel layout defines a `y_index` value.
+
+### Using a Pre-Defined Layout
+
+The LocusZoom library comes with several pre-defined layouts for plots (as well as for panels, data layers, and dashboards). See a list of available plot layouts like so:
+
+```javascript
+LocusZoom.Layouts.list("plot");
+> ["standard_association", "standard_phewas"]
+```
+
+To get a layout for use use the `get()` method, providing the layout type and ID like so:
+
+```javascript
+var layout = LocusZoom.Layouts.get("plot", "standard_association");
+```
+
+Inspect the object that is returned or read how it is defined in [Layout.js](https://github.com/statgen/locuszoom/blob/master/assets/js/app/Layouts.js) to see its composition. The `get()` method returns layouts by value, *not* by reference, so you can customize the returned layout without affecting the original copy. For example:
+
+```javascript
+var layout = LocusZoom.Layouts.get("plot", "standard_association");
+layout.id = "foo";
+```
+
+Additionally, the `get()` method supports taking an object for the third argument that represents changes to be merged into the layout. For example, the above after-the-fact change to the layout can be done in one step like so:
+
+```javascript
+var layout = LocusZoom.Layouts.get("plot", "standard_association", { id: "foo" });
+```
+
+Lastly, since a layout is any JSON object that means that any nested object within a layout is, itself, also a layout. For example, when defining panels in a plot layout the `panels` parameter is defined as an array of objects, each object representing a distinct panel - those objects are panel layouts. Pre-defined layouts are organized by type and can be used as modular pieces of a larger layout using the `get()` function. For example:
+
+```javascript
+var layout = {
+  width: 500,
+  height: 500,
+  panels: [
+    LocusZoom.Layouts.get("panel", "association", { id: "foo_panel" }),
+    ...
+  ]
+};
+```
