@@ -151,6 +151,11 @@ The data layer layout supports a variety of directives to explicitly describe wh
 * **`tooltip.html`** - *String*  
   HTML to render inside the tool tip. Any data fields that are present in the data layer's `fields` directive can be resolved to element-specific values inside a tool tip by using double-curly-bracket notation. For example: `"Species: {{animal}}"` will attempt to resolve `{{animal}}` to the value of the `animal` field on the data bound to the element when the tool tip is rendered. Such field declarations must match the elements in the `fields` array *exactly*, so should include namespaces and/or transformations if present in the `fields` array definition.  
 
+#### Legend
+
+* **`legend`** - *Array*  
+  A [[Legend data layer layout|Legend#legend-data-layer-layout]] array. The contents of the array should be objects describing individual elements to be shown in the legend, which the parent panel will aggregate together with legend elements from sibling data layers.  
+
 #### Transitions
 
 * **`transition`** - *Object*  
