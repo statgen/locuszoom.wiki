@@ -209,6 +209,7 @@ filters: [
 LocusZoom has the following Data Layer types defined in the core:
 
 * [Genes](#genes)
+* [Interval](#interval)
 * [Line](#line)
 * [Scatter](#scatter)
 
@@ -218,29 +219,65 @@ The **`genes`** Data Layer type implements a visualization of gene/transcript/ex
 
 ##### Genes-Specific Directives
 
-* **`label_font_size`** - *Number*  
-  Font size (letter height) in pixels for each gene's label. Defaults to `12`.  
-
-* **`label_exon_spacing`** - *Number*  
-  Spacing in pixels between the baseline of each gene's label and the top of exons for that gene. Defaults to `4`.  
+* **`bounding_box_padding`** - *Number*  
+  Single value in pixels to be used as top, bottom, left, and right padding from data displayed to represent a given gene to its bounding box. The bounding box is directly displayed when a gene is selected but is otherwise invisible, however it represents the "footprint" of a gene in the data layer when the data layer's render function positions genes on tracks such that none overlap. Thus, a larger `bounding_box_padding` will give genes more space during automatic positioning. Defaults to `6`.  
 
 * **`exon_height`** - *Number*  
   Height, in pixels, of each exon in each gene. Defaults to `16`.  
 
-* **`bounding_box_padding`** - *Number*  
-  Single value in pixels to be used as top, bottom, left, and right padding from data displayed to represent a given gene to its bounding box. The bounding box is directly displayed when a gene is selected but is otherwise invisible, however it represents the "footprint" of a gene in the data layer when the data layer's render function positions genes on tracks such that none overlap. Thus, a larger `bounding_box_padding` will give genes more space during automatic positioning. Defaults to `6`.  
+* **`label_exon_spacing`** - *Number*  
+  Spacing in pixels between the baseline of each gene's label and the top of exons for that gene. Defaults to `4`.  
+
+* **`label_font_size`** - *Number*  
+  Font size (letter height) in pixels for each gene's label. Defaults to `12`.  
 
 * **`track_vertical_spacing`** - *Number*  
   Vertical space between gene tracks, in pixels, in which nothing will be rendered. Defaults to `10`.  
 
-* **`selectable`** - *See general definition above*  
-  Defaults to `one`.  
+#### Interval
+
+The **`interval`** Data Layer type implements a visualization of interval annotation track data. These data are expected to be objects with start and end positions that are to be rendered as simple positioned rectangles colored by a key.
+
+##### Interval-Specific Directives
+
+* **`always_hide_legend`** - *Boolean*  
+  Whether or not to always hide the conventional legend. A conventional legend must be defined in the layout in order to generate an annotated y-axis to label tracks in a split-track configuration. By default (when this value is false), merging tracks together will hide any y-axis legend and show a conventional legend. Set this to true, however, to refrain from ever showing that conventional legend while still showing a y-axis-based legend in a split-track configuration. Defaults to `false`.  
+
+* **`bounding_box_padding`** - *Number*  
+  Single value in pixels to be used as top, bottom, left, and right padding from data displayed to represent a given gene to its bounding box. The bounding box is directly displayed when a gene is selected but is otherwise invisible, however it represents the "footprint" of a gene in the data layer when the data layer's render function positions genes on tracks such that none overlap. Thus, a larger `bounding_box_padding` will give genes more space during automatic positioning. Defaults to `2`.  
+
+* **`end_field`** - *String*  
+  Field (as defined in the `fields` array) that represents an interval's end position. Defaults to `"end"`.  
+
+* **`split_tracks`** - *Boolean*  
+  Whether to split tracks apart such that each category represented by the values of `track_split_field` for each interval datum gets its own track (true) or collapse all interval data to as few tracks as possible (false). Defaults to `true`.  
+
+* **`start_field`** - *String*  
+  Field (as defined in the `fields` array) that represents an interval's start position. Defaults to `"start"`.  
+
+* **`track_height`** - *Number*  
+  Height, in pixels, of each track when rendered. Defaults to `15`.  
+
+* **`track_split_field`** - *String*  
+  Field (as defined in the `fields` array) that represents the category in which a distinct interval falls into. This is used as the categorizing factor when splitting tracks by category. Defaults to `"state_id"`.  
+
+* **`track_split_legend_to_y_axis`** - *Number*  
+  Y-axis number to use when splitting tracks and displaying a categorical legend as a y axis. Defaults to `2`.  
+
+* **`track_split_order`** - *String*  
+  Direction to sort tracks when splitting them categorically - "ASC" for ascending and "DESC" for descending. Defaults to `"DESC"`.  
+
+* **`track_vertical_spacing`** - *Number*  
+  Vertical space between tracks, in pixels, in which nothing will be rendered. Defaults to `3`.  
 
 #### Line
 
 The **`line`** Data Layer type implements a standard line plot. It implements a custom tool tip rendering function to position a tool tip (if defined) that updates with new values as the mouse moves along the rendered line.
 
 ##### Line-Specific Directives
+
+* **`hitarea_width`** - *Number*  
+  Stroke width (in pixels) to apply to invisible hit area rendered over the line. This hit area is used to detect mouse interaction with the line (instead of the line itself to allow for intuitive mouse behavior when working with a thin or dotted line). Note that a wider hit area may decrease the accuracy of the mouse event's position relative to the line. Defaults to `5`.  
 
 * **`interpolate`** - *String*  
   Interpolation mode for the line to be applied to the line directly using d3's `interpolate()` method (documentation [here](https://github.com/d3/d3/wiki/SVG-Shapes#line_interpolate)). Defaults to `linear`.  
@@ -257,17 +294,14 @@ The **`line`** Data Layer type implements a standard line plot. It implements a 
 }
 ```
 
-* **`hitarea_width`** - *Number*  
-  Stroke width (in pixels) to apply to invisible hit area rendered over the line. This hit area is used to detect mouse interaction with the line (instead of the line itself to allow for intuitive mouse behavior when working with a thin or dotted line). Note that a wider hit area may decrease the accuracy of the mouse event's position relative to the line. Defaults to `5`.  
-
-* **`selectable`** - *See general definition above*  
-  Defaults to `false`, selectability not implemented for this data layer type.  
-
 #### Scatter
 
 The **`scatter`** Data Layer type implements a standard scatter plot. It implements a custom tool tip rendering function to position tool tips (if defined) to the left or right of points depending on where there is available space (relative to the panel).
 
 ##### Scatter-Specific Directives
+
+* **`color`** - *See general definition above, Scalable*  
+  Defaults to `"#888888"`.  
 
 * **`id_field`** - *String*  
   Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
@@ -277,9 +311,3 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
 
 * **`point_shape`** - *String, Scalable*  
   Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".  
-
-* **`color`** - *See general definition above, Scalable*  
-  Defaults to `"#888888"`.  
-
-* **`selectable`** - *See general definition above*  
-  Defaults to `multiple`.  
