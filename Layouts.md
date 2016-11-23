@@ -1,4 +1,4 @@
-> [[API Reference|Home]] ▸ **Layout**
+> [[API Reference|Home]] ▸ **Layouts**
 
 # Layout
 
