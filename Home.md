@@ -32,3 +32,7 @@ A [[Data Layer]] is a layer within a panel for representing data. Data layers ar
 ### [[Dashboard]]
 
 A [[Dashboard]] is an HTML element that can contain information or user interface components relevant to a plot. Dashboards can be attached to the plot as a whole or to individual panels. They are described with their own layouts nested within the layouts of the parent plot or panel.
+
+### [[Legend]]
+
+A [[Legend]] is an SVG element belonging to a panel that annotated categories of data shown on the underlying data layers. Legends are described in general terms as a part of a panel's layout and the specific elements to appear in the legend are described by each of the panel's data layers.
