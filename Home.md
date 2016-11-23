@@ -5,7 +5,7 @@
 Creating a LocusZoom plot requires two pieces of information:
 
 * [[Data Sources]]
-* [[Layout|Plot#plot-layout]]
+* [[Layout|Layouts]]
 
 Once defined these values can be passed to the `populate()` method along with a selector to identify a div, like so:
 
