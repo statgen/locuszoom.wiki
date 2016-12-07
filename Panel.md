@@ -125,9 +125,6 @@ var panel_layout = {
 * **`title`** - *String*  
   A string denoting the title of the panel. If defined this will appear in large font in the upper left corner of the panel, independent of the panel's margins. Panel titles are rendered as text elements inside the SVG of the plot, so HTML will not be rendered.  
 
-* **`description`** - *String*  
-  A string denoting a description of the panel. If defined, and if the panel's `controls` parameter is defined and is set to enable `description`, then this value can be visible by way of a button in the controls element for the panel. Panel descriptions are HTML elements positioned over the plot, so arbitrary HTML in a description definition will be rendered. Not defined by default.  
-
 * **`y_index`** - *Number*  
   An integer ranging from `0` to `n-1` denoting the panel's position relative to other `n` panels in a vertical orientation in the plot. If not defined this value will be automatically assigned in the order the panel is added to the plot.  
 
