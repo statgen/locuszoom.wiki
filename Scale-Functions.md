@@ -66,17 +66,73 @@ These definitions for the shape, size, and color of elements on the plot allow f
 
 Any time the documentation for a layout directive denotes that parameter as *Scalable* that means arbitrarily many Scale Functions may be used to create logic that operates on a field value as shown here.
 
+## Layout Structure
+
+Scale functions can appear in a layout (data layer, panel... any part of a layout that is explicitly documented as *Scalable*) and should appear in this general structure:
+
+```javascript
+{
+  scale_function: "name",  // the name of the scale function
+  field: "field",          // name of the field to supply as input to the scale function
+  paramters: { ... }       // parameters object to supply as controls to the scale function
+}
+```
+
 ## Built-in Scale Functions
 
 LocusZoom.js provides the following scale functions as a part of the core library:
 
 ### if
 
+Basic conditional function to evaluate the value of the input field and return based on equality. Parameters:
+
+* **`field_value`** - *Any Type*  
+  The value against which to test the input value.  
+
+* **`then`** - *Any Type*  
+  The value to return if the input value matches the field value.  
+
+* **`else`** - *Any Type*  
+  The value to return if the input value **does not match** the field value. Optional. If not defined this scale function will return `null` (or value of `null_value` parameter, if defined) when input value fails to match `field_value`.  
+
 ### numerical_bin
+
+Function to sort numerical values into bins based on numerical break points. Will only operate on numbers and return `null` (or value of `null_value` parameter, if defined) if provided a non-numeric input value. Parameters:
+
+* **`breaks`** - *Array*  
+  Array of numerical break points against which to evaluate the input value. Must be of equal length to `values` parameter. If the input value is greater than or equal to break *n* and less than or equal to break *n+1* (or break *n+1* doesn't exist) then returned value is the *nth* entry in the `values` parameter.  
+
+* **`values`** - *Array*  
+  Array of values to return given evaluations against break points. Must be of equal length to `breaks` parameter. Each entry *n* represents the value to return if the input value is greater than or equal to break *n* and less than or equal to break *n+1* (or break *n+1* doesn't exist).  
+
+* **`null_value`** - *Any Type*  
+  Value to return if the input value is non-numeric or fails to match to any break points (e.g. by being less than the first break). Optional.  
 
 ### categorical_bin
 
+Function to sort values of any type into bins based on direct equality testing with a list of categories. Will return `null` if provided an input value that does not match to a listed category. Parameters:
+
+* **`categories`** - *Array*  
+  Array of values against which to evaluate the input value. Must be of equal length to `values` parameter. If the input value is equal to category *n* then returned value is the *nth* entry in the `values` parameter.  
+
+* **`values`** - *Array*  
+  Array of values to return given evaluations against categories. Must be of equal length to `categories` parameter. Each entry *n* represents the value to return if the input value is equal to the *nth* value in the `categories` parameter.  
+
+* **`null_value`** - *Any Type*  
+  Value to return if the input value fails to match to any categories. Optional.  
+
 ### interpolate
+
+Function for continuous interpolation of numerical values along a gradient with arbitrarily many break points. Parameters:
+
+* **`breaks`** - *Array*  
+  Array of numerical break points against which to evaluate the input value. Must be of equal length to `values` parameter and contain at least two elements. Input value will be evaluated for relative position between two break points *n* and *n+1* and the returned value will be interpolated at a relative position between values *n* and *n+1*.  
+
+* **`values`** - *Array*  
+  Array of values to interpolate and return given evaluations against break points. Must be of equal length to `breaks` parameter and contain at least two elements. Each entry *n* represents the value to return if the input value matches the *nth* entry in `breaks` *exactly*. Note that this scale function uses [d3.interpolate](https://github.com/d3/d3-3.x-api-reference/blob/master/Transitions.md#d3_interpolate) to provide for effective interpolation of many different value types, including numbers, colors, shapes, etc.  
+
+* **`null_value`** - *Any Type*  
+  Value to return if the input value is non-numeric. Optional.  
 
 ## Chaining Scale Functions
 
@@ -84,7 +140,7 @@ As shown in the example above for color Scale Functions may be defined as an arr
 
 A value may appear at the end of a list of scale functions as a "default" value if all the scale functions return null, as also shown in the example above for color.
 
-## Defining custom Scale Functions
+## Defining Custom Scale Functions
 
 Scale Functions are kept and accessed through a singleton at `LocusZoom.ScaleFunctions`. Custom scale functions can be added as needed like so:
 
