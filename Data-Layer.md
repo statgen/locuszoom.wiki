@@ -10,62 +10,7 @@ A data layer's **layout** is a serializable object that describes every customiz
 
 ### Scalable Layout Directives
 
-Several directives supported by data layers may be **scalable**, and will be denoted as such. Scalable directives are those that can be defined statically as a scalar value (string or number), on or more [[Scale Functions]], or a combination thereof.
-
-For example, consider an directive of an element on a data layer that denotes that elements color, and the use case warrants a color of red all the time:
-
-```javascript
-{
-  color: "#FF0000"
-}
-```
-
-If this is a scalable directive then we can also use a scale function to alter the color dynamically depending on the data the element represents (i.e. a different color depending on the value of a specific field):
-
-```javascript
-{
-  color: {
-    scale_function: "categorical_bin",
-    field: "animal",
-    parameters: {
-      categories: ["dog", "cat", "llama"],
-      values: ["#FF0000","#00FF00","#0000FF"]
-    }
-  },
-}
-```
-
-In this example the color is a single scale function that operates on the value of the `animal` field on the data underlying each rendered element. If an element's data `animal` is `"dog"`, the element's color will resolve to red (`"#FF0000"`).
-
-Finally, scalable directives can be defined as an array the combines various scale functions to achieve more complex resolution to a single value:
-
-```javascript
-{
-  color: [
-    {
-      scale_function: "if",
-      field: "is_captive",
-      parameters: {
-        field_value: true,
-        then: "#000000"
-      }
-    },
-    {
-      scale_function: "categorical_bin",
-      field: "animal",
-      parameters: {
-        categories: ["dog", "cat", "llama"],
-        values: ["#FF0000","#00FF00","#0000FF"]
-      }
-    },
-    "#999999"
-  ]
-}
-```
-
-When a scalable parameter is defined as an array each element in the array is evaluated in order until a non-null value is found. In the example above each element's `is_captive` value is evaluated first using the `if` scale function which performs a basic conditional match. If the value is true then a string for black (`"#000000"`) is returned and the color has been resolved. If not then the `if` scale function will return `null`, continuing on to the next definition in the array (the same `categorical_bin` scale function shown before). Here, if the `animal` value on an element does not match any of the defined categories then the return will be `null`, and the loop will continue to the last element: `"#999999"`. Since this value is a scalar (string or number, not an object) it will be resolved as the color.
-
-In this way any scalable directive, such as color, can be defined in terms of arbitrarily many independent data fields for a given element.
+Several directives supported by data layers may be **scalable**, and will be denoted as such. Scalable directives are those that can be defined statically as a scalar value (string or number), one or more [[Scale Functions]], or a combination thereof.
 
 ### Supported Layout Directives - All Data Layer Types
 
