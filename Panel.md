@@ -14,6 +14,9 @@ Panel objects can be accessed through a plot object by id within the `panels` ob
 * **`panel.setDimensions([width, height])`**  
   Set the dimensions for the panel. If passed with no arguments will calculate optimal size based on layout directives and the available area within the plot. If passed discrete width (*number*) and height (*number*) will attempt to resize the panel to them, but may be limited by minimum dimensions defined on the plot or panel.  
 
+* **`panel.setTitle(title)`**  
+  Set the title for the panel. Accepts a string or a title object (see [title layout directive](#title) for details on title objects structure). If passed a string will apply the argument as the text for title, maintaining its current position and style. If passed an object will merge the object with the existing title layout object, allowing for changing all or only some of the title layout object's parameters. If passed `null`, `false`, or an empty string the title DOM element will be set to `display: none`.  
+
 * **`panel.addBasicLoader(show_immediately)`**  
   Attach an animated loader to the panel that appears whenever data is requested and clears whenever new data is rendered. Accepts the argument `show_immediately` (*boolean*, defaults to true) which determines whether the animated loader should be shown right away. Being the most common use case for a loader this is merely a shortcut that effectively does this:  
 
@@ -122,9 +125,6 @@ var panel_layout = {
 
 #### General
 
-* **`title`** - *String*  
-  A string denoting the title of the panel. If defined this will appear in large font in the upper left corner of the panel, independent of the panel's margins. Panel titles are rendered as text elements inside the SVG of the plot, so HTML will not be rendered.  
-
 * **`y_index`** - *Number*  
   An integer ranging from `0` to `n-1` denoting the panel's position relative to other `n` panels in a vertical orientation in the plot. If not defined this value will be automatically assigned in the order the panel is added to the plot.  
 
@@ -184,6 +184,24 @@ var panel_layout = {
 
   * **`margin.left`** - *Number*  
     Margin, in pixels, of the left edge of a panel to its content  
+
+### Title
+
+* **`title`** - *Object*  
+  Object describing a text element to appear in the panel at an arbitrary position with arbitrary styles (by default: font-size 18px and font-weight 600). If defined as a string in a panel layout when panel is initialized (first added to a plot) then string will be interpreted as text for the title and layout title directive will be automatically inflated to an object with all required parameters.
+
+  * **`title.text`** - *String*  
+    Text for the title. Note that titles are rendered as SVG `text` elements so HTML and newlines will **not** be rendered.  
+
+  * **`title.x`** - *Number*  
+    X-offset, in pixels, for the title's text anchor (default left) relative to the top-left corner of the panel.  
+
+  * **`title.y`** - *Number*  
+    Y-offset, in pixels, for the title's text anchor (default left) relative to the top-left corner of the panel.  
+    **NOTE:** SVG y values go from the top down, so the SVG origin of (0,0) is in the top left corner.  
+
+  * **`title.style`** - *Object*  
+    CSS styles object to be applied to the title's DOM element.  
 
 #### Axes
 
@@ -268,7 +286,7 @@ x: {
     Whether clicking and dragging the panel's background should move (pan) the panel horizontally along the x axis  
 
   * **`interaction.scroll_to_zoom`** - *Boolean*  
-    Whether scrolling the mouse wheel when hovering over the panel should zoom the panel relative to the x axis (scroll up to zoom in, scroll down to zoom out)  
+    Whether scrolling the mouse wheel when hovering over the panel should zoom the panel relative to the x axis (scroll up to zoom in, scroll down to zoom out). Note that as of v0.5.1 scrolling requires also holding the  `[SHIFT]` key (and a message reminding the user of this appears on scroll-to-zoom panels when scrolling without holding shift).  
 
   * **`interaction.drag_x_ticks_to_scale`** - *Boolean*  
     Whether ticks on the x axis should have drag enabled on them to allow moving (panning) along the x axis with click+drag or scaling the x axis with shift+click+drag  
