@@ -86,10 +86,10 @@ var data_layer_layout = {
   Height (in pixels) for the rect rendered as the graphical portion of the legend element if the value of the `shape` parameter is `"rect"`.  
 
 * **`class`** - *String*  
-  CSS class string to be applied to the DOM element representing the graphical portion of the legend element (e.g. the d3 symbol object, the line, the rect, etc.).  
+  CSS class string to be applied to the DOM element representing the graphical portion of the legend element.  
 
 * **`style`** - *Object*  
-  CSS styles object to be applied to the DOM element representing the graphical portion of the legend element (e.g. the d3 symbol object, the line, the rect, etc.).  
+  CSS styles object to be applied to the DOM element representing the graphical portion of the legend element.  
 
 * **`label`** - *String*  
   Label portion of the legend element to be displayed to the right of the graphical portion.  
