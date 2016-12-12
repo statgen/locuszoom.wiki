@@ -153,10 +153,41 @@ filters: [
 
 LocusZoom has the following Data Layer types defined in the core:
 
+* [Forest](#forest)
 * [Genes](#genes)
 * [Interval](#interval)
 * [Line](#line)
 * [Scatter](#scatter)
+
+#### Forest
+
+The **`forest`** Data Layer type implements a standard forest plot, including support for display of confidence intervals
+
+##### Scatter-Specific Directives
+
+* **`color`** - *See general definition above, Scalable*  
+  Defaults to `"#888888"`.  
+
+* **`id_field`** - *String*  
+  Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
+
+* **`point_size`** - *Number, Scalable*  
+  Size, in square pixels, to render each point in the scatter plot. For example, a square point with a `point_size` of 64 will be an 8x8 square. Defaults to `40`.  
+
+* **`point_shape`** - *String, Scalable*  
+  Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".  
+
+* **`confidence_interval`** - *Object*  
+  Object defining the fields define the start and end of confidence intervals for each data point. Leave undefined or set to `false` to prevent confidence interval data from being rendered.  
+
+  * **`start_field`** - *String*  
+    Which field to interpret as the start value for the confidence interval. Defaults to "ci_start".  
+
+  * **`end_field`** - *String*  
+    Which field to interpret as the end value for the confidence interval. Defaults to "ci_start".  
+
+* **`show_no_significance_line`** - *Boolean*  
+  Whether to show a line of no significance. Defaults to `true`.  
 
 #### Genes
 
