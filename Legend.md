@@ -76,20 +76,20 @@ var data_layer_layout = {
 * **`size`** - *Number*  
   Size, in square pixels, for the graphical portion of the legend element if the value of the `shape` parameter is a [d3 symbol](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type). For example, a circle with a `size` of 40 will occupy roughly 40 square pixels, thus having a diameter of ~7.14 pixels.  
 
-* **`length`** - *Number*
+* **`length`** - *Number*  
   Length (in pixels) for the path rendered as the graphical portion of the legend element if the value of the `shape` parameter is `"line"`.  
 
-* **`width`** - *Number*
+* **`width`** - *Number*  
   Width (in pixels) for the rect rendered as the graphical portion of the legend element if the value of the `shape` parameter is `"rect"`.  
 
-* **`height`** - *Number*
+* **`height`** - *Number*  
   Height (in pixels) for the rect rendered as the graphical portion of the legend element if the value of the `shape` parameter is `"rect"`.  
 
-* **`class`** - *String*
+* **`class`** - *String*  
   CSS class string to be applied to the DOM element representing the graphical portion of the legend element (e.g. the d3 symbol object, the line, the rect, etc.).  
 
-* **`style`** - *Object*
-  CSS styles object to be applied as styles to the DOM element representing the graphical portion of the legend element (e.g. the d3 symbol object, the line, the rect, etc.).  
+* **`style`** - *Object*  
+  CSS styles object to be applied to the DOM element representing the graphical portion of the legend element (e.g. the d3 symbol object, the line, the rect, etc.).  
 
-* **`label`** - *String*
+* **`label`** - *String*  
   Label portion of the legend element to be displayed to the right of the graphical portion.  
