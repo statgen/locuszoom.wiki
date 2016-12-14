@@ -72,7 +72,7 @@ By default, sources are set to work with GET requests and will understand data r
 		return "http://server.com/api/" + state.chromosome
 	}
 	
-You have access to the `state` of the plot. This keeps track of things like the current chromosome and position ranges. You also have access to any data from previously executed data sources in the `chain` object. And finally you have access to the list of fields requested from your data source.
+You have access to the [[State]] of the plot. This keeps track of things like the current chromosome and position ranges. You also have access to any data from previously executed data sources in the `chain` object. And finally you have access to the list of fields requested from your data source.
 
 The `extend()` method can take three parameters
 
