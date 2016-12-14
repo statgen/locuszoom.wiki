@@ -18,7 +18,7 @@ Once a plot has been created (e.g. the value returned from `LocusZoom.populate()
   Set the total dimensions for the plot. If passed with no arguments will calculate optimal size based on layout directives and the available area on the page. If passed discrete width (*number*) and height (*number*) will attempt to resize the plot to them, but may be limited by minimum dimensions defined on the plot or panels.  
 
 * **`plot.applyState(state)`**  
-  Accepts a state (*object*) to be applied to the plot's layout. Properties of the state argument are merged with the existing state on the plot. This triggers requests to get new data for the updated state values across all panels and emits a `data_requested` event.  
+  Accepts a state (*object*) to be applied to the plot's layout. Properties of the state argument are merged with the existing [[State]] on the plot. This triggers requests to get new data for the updated state values across all panels and emits a `data_requested` event.  
 
 * **`plot.refresh()`**  
   Shortcut to apply an empty state object with `applyState`. In other words this triggers a call to request all data for the plot using all existing state values, essentially re-requesting and re-rendering all existing data.  
