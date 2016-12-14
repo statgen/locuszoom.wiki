@@ -61,14 +61,14 @@ To get a stored layout pass a type and a name to `LocusZoom.Layouts.get()` like 
 
 ```javascript
 > var layout = LocusZoom.Layouts.get("plot", "standard_association");
-Object {state: Object, width: 800, height: 450, resizable: "responsive", min_region_scale: 20000...}
+Object {width: 800, height: 450, resizable: "responsive", min_region_scale: 20000...}
 ```
 
 An object detailing modifications to a layout can be passed in as a second argument. This will cause the returned layout to have the modifications automatically merged in:
 
 ```javascript
 > var layout = LocusZoom.Layouts.get("plot", "standard_association", { width: 1000 });
-Object {state: Object, width: 1000, height: 450, resizable: "responsive", min_region_scale: 20000...}
+Object {width: 1000, height: 450, resizable: "responsive", min_region_scale: 20000...}
 ```
 
 The `get()` method can also be used when building custom layouts to pull in stored layouts as pieces:
