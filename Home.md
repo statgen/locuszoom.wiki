@@ -64,3 +64,26 @@ Locuszoom.js creates an global object namespace called `LocusZoom`. This object 
   Convert a string position to an integer (e.g. `"5.8 Mb"` => `58000000`)
   * `pos` *integer, required* - Position value.  
 
+* **`LocusZoom.getToolTipData(node)`**  
+
+  Method for use in custom javascript within a tooltip's custom HTML to gain access to the data that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the tooltip's underlying data to the console:  
+  
+  `<button onclick="console.log(LocusZoom.getToolTipData(this);">Click Me</button>`  
+
+* **`LocusZoom.getToolTipDataLayer(node)`**  
+
+  Method for use in custom javascript within a tooltip's custom HTML to gain access to the data layer containing the element that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the data layer containing the element that generated the tooltip to the console:  
+  
+  `<button onclick="console.log(LocusZoom.getToolTipDataLayer(this);">Click Me</button>`  
+
+* **`LocusZoom.getToolTipPanel(node)`**  
+
+  Method for use in custom javascript within a tooltip's custom HTML to gain access to the panel containing the data layer and element that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the tooltip's parent panel to the console:  
+  
+  `<button onclick="console.log(LocusZoom.getToolTipPanel(this);">Click Me</button>`  
+
+* **`LocusZoom.getToolTipPlot(node)`**  
+
+  Method for use in custom javascript within a tooltip's custom HTML to gain access to the parent plot that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the tooltip's parent plot to the console:  
+  
+  `<button onclick="console.log(LocusZoom.getToolTipPanel(this);">Click Me</button>`  
