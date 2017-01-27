@@ -36,3 +36,31 @@ A [[Dashboard]] is an HTML element that can contain information or user interfac
 ### [[Legend]]
 
 A [[Legend]] is an SVG element belonging to a panel that annotated categories of data shown on the underlying data layers. Legends are described in general terms as a part of a panel's layout and the specific elements to appear in the legend are described by each of the panel's data layers.
+
+## Top-level Library Methods
+
+Locuszoom.js creates an global object namespace called `LocusZoom`. This object has the following methods:
+
+* **`LocusZoom.populate(selector, datasource, [layout])`**  
+  
+  Populate a single DOM element with a LocusZoom plot.  
+  * `selector` *string, required* - DOM query selector string.  
+  * `datasource` *object, required* - A valid [[Data Sources]] object that defines the namespaces and methods for retrieving data.  
+  * `layout` *object, optional* - A valid [[Layout|Layouts]] object that defines the geometry and behaviors of the plot. If not provided the standard association plot layout will be used.  
+
+* **`LocusZoom.populate(selector, datasource, [layout])`**  
+  
+  Identical to `LocusZoom.populate()` but will generate plot in *all* elements that match the DOM query selector string, not just the first found.  
+
+* **`LocusZoom.positionIntToString(pos, exp, suffix)`**  
+  
+  Convert an integer position to a string (e.g. `23423456` => `"23.42 (Mb)"`)  
+  * `pos` *integer, required* - Position value.  
+  * `exp` *integer, optional* - Exponent of the returned string's base (e.g. 3 for Kb, 6 for Mb, regardless of the value of `pos`). If not provided returned string will select smallest base divisible by 3 for a whole number value.   
+  * `suffix` *boolean, optional* - Whether or not to append a suffix (e.g. "Mb") to the end of the returned string. Defaults to `false`.  
+
+* **`LocusZoom.positionStringToInt(pos)`**  
+  
+  Convert a string position to an integer (e.g. `"5.8 Mb"` => `58000000`)
+  * `pos` *integer, required* - Position value.  
+
