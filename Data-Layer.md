@@ -129,6 +129,8 @@ behaviors: {
 
 The **`href`** parameter should be a valid URL that may contain namespaced element parameters (the parsing logic is identical to that used to parse tool tip HTML). The **`target`** parameter is optional; if not defined the URL will be loaded in the same page that triggered the event, otherwise the value will be used for the name of the new tab/window that's opened.
 
+If a specific event in the `behaviors` object has more than one valid behavior defined in its array then all will be executed in the order defined.
+
 #### Tool Tips
 
 * **`tooltip`** - *Object*  
