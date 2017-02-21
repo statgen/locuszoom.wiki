@@ -12,7 +12,9 @@ A data layer's **layout** is a serializable object that describes every customiz
 
 Several directives supported by data layers may be **scalable**, and will be denoted as such. Scalable directives are those that can be defined statically as a scalar value (string or number), one or more [[Scale Functions]], or a combination thereof.
 
-### Supported Layout Directives - All Data Layer Types
+### Supported Layout Directives - All/Most Data Layer Types
+
+These directives are commonly implemented across several or all data layer types. Refer to the documentation of each individual data layer type to check for support.
 
 * **`type`** - *String*  
   The name of a defined `DataLayer` class. LocusZoom Core comes pre-supplied with several types of Data Layers already defined and provides an API to create custom Data Layers as needed. See [Data Layer Types](#data-layer-types) for more details.  
@@ -21,7 +23,10 @@ Several directives supported by data layers may be **scalable**, and will be den
   An array of strings that map to valid fields in the [[Data Sources]].  These values will be processed during every request for data so that every data object stored in the Data Layer has each of these values as a named property.  
 
 * **`color`** - *String _or_ Object, Scalable*  
-  A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme.  
+  A string representing a uniform color for data represented by a data layer _or_ an object describing a dynamic coloring scheme. Note that while most browsers support support four-dimensional color definitions (e.g. RGBA/HSLA) standards-compliant SVG does not. This means if you define any colors using `rgba` or `hsla` they may appear to function correctly in a browser but downloaded SVGs will render such colors as flat black. When working with transparency and requiring SVG download support it's recommended to stick to three-dimensional color declarations (`rgb`/`hsl`) and define opacity for elements separately using the `fill_opacity` directive.  
+
+* **`fill_opacity`** - *Number _or_ Object, Scalable*  
+  A number representing the opacity level to apply to the fills of objects for elements created in the data layer. Opacity numbers range from `0` for transparent to `1` for opaque. Defaults to `1` for most data layers that support this directive.  
 
 * **`z_index`** - *Number*  
   An integer representing the order in which a data layer should be rendered relative to other data layers. Data layers with higher z_index values are rendered *above* those with lower values. This value will be automatically assigned to a data layer as it is added through the normal parsing of a layout object during initialization, and any value defined here may be overridden to ensure that all data layers for a panel have a meaningful integer z_index beginning at 0.  
