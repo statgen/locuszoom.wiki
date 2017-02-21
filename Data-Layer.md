@@ -54,23 +54,80 @@ Several directives supported by data layers may be **scalable**, and will be den
   * **`(x|y)_axis.min_extent`** - *Array*  
     A discrete extent to behave as the minimum low and high for the axis. This should be array of exactly two numbers. For example, a min_extent of `[ 0, 10 ]` will ensure that the axis will *at least* range from 0 to 10 regardless of the data mapped to it. If the data or the data combined with `lower_buffer` and/or `upper_buffer` expands beyond the minimum extent in either direction then the axis will expand beyond the minimum extent to follow suit. Either value in the `min_extent` array may be overridden by a discrete `floor` or `ceiling` value.  
 
-#### Highlight and Select Behavior
+#### Behaviors and Element Statuses
 
-LocusZoom data layers support the binding of mouse events to categorize individual data elements as *highlighted* or *selected*. The [[State]] object keeps arrays of element IDs for all highlighted and selected elements on each data layer to be used for further interaction logic. The act of highlighting or selecting an element also applies data element CSS classes that are suffixed (e.g. with `-highlighted` or `-selected`) to denote the status visually.
+LocusZoom data layers support the binding of mouse events to one or more layout-definable *behaviors*. Some examples of behaviors include highlighting an element on mouseover, or linking to a dynamic URL on click, etc.
 
-The data layer layout supports a variety of directives to explicitly describe when the statuses of highlighted and selected are to be applied, or removed, for elements in the data layer:
+Defining behaviors starts by defining a `behaviors` object in the data layer layout. Each element in `behaviors` should have a specific event identifier for a key with an array of arbitrarily many behavior objects for its value. Here's an example of the most common `behaviors` object featured in many predefined data layer layouts:
 
-* **`highlighted`** - *Object*  
-  An object describing when an element's highlighted status should be enabled, disabled or toggled.  
+```javascript
+behaviors: {
+    onmouseover: [
+        { action: "set", status: "highlighted" }
+    ],
+    onmouseout: [
+        { action: "unset", status: "highlighted" }
+    ],
+    onclick: [
+        { action: "toggle", status: "selected", exclusive: true }
+    ],
+    onshiftclick: [
+        { action: "toggle", status: "selected" }
+    ]
+}
+```
 
-* **`highlighted.(onmouseover|onmouseout|onclick|onctrlclick|onshiftclick|onctrlshiftclick)`** - *String*  
-  A string describing the preferred highlighted status of an element when the given mouse action occurs on it. Supported values are **`"on"`** (ensure the element is highlighted), **`"off"`** (ensure the element is not highlighted), **`"toggle"`** (if the element is highlighted then unhighlight it and vice versa), and **`"toggle_exclusive"`** (if the element is highlighted then unhighlight it and vice versa, and if the new status is highlighted then unhighlight all other elements, enforcing only one highlighted element at a time).  
+In the above example the mouseover and mouseout events set and unset the `highlighted` status on a given element, respectively. A click action will exclusively toggle the `selected` status on an element (toggle meaning it will flip the status boolean, and exclusive meaning if the new status is true it will unselect all other elements). The shift-click action illustrates the difference the `exclusive` parameter makes as, with that parameter not set, shift-clicking elements will cause them to be selected in addition to any other selected elements.
 
-* **`selected`** - *Object*  
-  An object describing when an element's selected status should be enabled, disabled or toggled.  
+The basic structure of a valid behavior is as follows:
 
-* **`selected.(onmouseover|onmouseout|onclick|onctrlclick|onshiftclick|onctrlshiftclick)`** - *String*  
-  A string describing the preferred selected status of an element when the given mouse action occurs on it. Supported values are **`"on"`** (ensure the element is selected), **`"off"`** (ensure the element is not selected), **`"toggle"`** (if the element is selected then unselect it and vice versa), and **`"toggle_exclusive"`** (if the element is selected then unselect it and vice versa, and if the new status is selected then unselect all other elements, enforcing only one selected element at a time).  
+```javascript
+behaviors: {
+    {EVENT}: [
+        { action: "{ACTION}", {MORE PARAMETERS} }
+    ]
+}
+```
+
+The following behavior **events** are currently supported:
+
+* `onmouseover`, `onshiftmouseover`, `onctrlmouseover`, `onctrlshiftmouseover`
+* `onmouseout`, `onshiftmouseout`, `onctrlmouseout`, `onctrlshiftmouseout`
+* `onclick`, `onshiftclick`, `onctrlclick`, `onctrlshiftclick`
+
+Note that the shift/ctrl keypresses are an absolute match. This means that a click event that fires while the shift key is pressed, for example, will *only* register as a shift-click event (not also a regular click event).
+
+The following behavior **actions** are currently supported:
+
+* **`set`** - Set an element's status to true regardless of current value
+* **`unset`** - Set an element's status to false regardless of current value
+* **`toggle`** - Set an element's status to true if currently false and false if currently true
+* **`link`** - Load a URL (see details below)
+
+In the case of `set`, `unset`, and `toggle` the behavior is in reference to one (and only one) status. A status is a flag on an individual element that affects how that element appears and whether a tooltip should be showing for that element. The [[State]] object keeps arrays of element IDs for all statuses on each data layer to be used for further interaction logic.
+
+The following element **statuses** are currently supported:
+
+* **`highlighted`** - Minor visual outline on a given element
+* **`selected`** - Major visual outline or change to a given element
+* **`faded`** - Set an element to partial opacity
+* **`hidden`** - Make an element invisible
+
+To create a behavior that links to another page (e.g. when clicking an element) follow this pattern:
+
+```javascript
+behaviors: {
+    onclick: [
+        {
+            action: "link",
+            href: "http://locuszoom.org/{{element_parameter}}.html",
+            target: "_blank"
+        }
+    ]
+}
+```
+
+The **`href`** parameter should be a valid URL that may contain namespaced element parameters (the parsing logic is identical to that used to parse tool tip HTML). The **`target`** parameter is optional; if not defined the URL will be loaded in the same page that triggered the event, otherwise the value will be used for the name of the new tab/window that's opened.
 
 #### Tool Tips
 
@@ -82,7 +139,7 @@ The data layer layout supports a variety of directives to explicitly describe wh
   
   `tooltip: { show: "highlighted", hide: "unhighlighted" }`  
   
-  This will show (create) the tool tip when the element is highlighted and hide (destroy) the tool tip when the element is unhighlighted, a status defined by the **`highlighted`** parameter of the data layer.  
+  This will show (create) the tool tip when the element is highlighted and hide (destroy) the tool tip when the element is unhighlighted, a status defined by the **`behaviors`** parameter of the data layer.  
   
   More complex boolean combinations of the four available statuses can be done with an object/array syntax. For example:  
   
