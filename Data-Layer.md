@@ -219,6 +219,7 @@ LocusZoom has the following Data Layer types defined in the core:
 
 * [Forest](#forest)
 * [Genes](#genes)
+* [Genome Legend](#genome_legend)
 * [Interval](#interval)
 * [Line](#line)
 * [Scatter](#scatter)
@@ -227,10 +228,13 @@ LocusZoom has the following Data Layer types defined in the core:
 
 The **`forest`** Data Layer type implements a standard forest plot, including support for display of confidence intervals
 
-##### Scatter-Specific Directives
+##### Forest-Specific Directives
 
 * **`color`** - *See general definition above, Scalable*  
   Defaults to `"#888888"`.  
+
+* **`fill_opacity`** - *See general definition above, Scalable*  
+  Defaults to `1`.  
 
 * **`id_field`** - *String*  
   Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
@@ -274,11 +278,29 @@ The **`genes`** Data Layer type implements a visualization of gene/transcript/ex
 * **`track_vertical_spacing`** - *Number*  
   Vertical space between gene tracks, in pixels, in which nothing will be rendered. Defaults to `10`.  
 
+#### Genome Legend
+
+The **`genome_legend`** Data Layer type implements a visualization of an entire human genome as a one-dimensional extent with alternating light/dark areas representing individual chromosomes (with proportional widths). An example of this data layer can be seen in the middle panel in the [PheWAS Scatter Example](http://statgen.github.io/locuszoom/examples/phewas_scatter.html) where, coupled with a vertical line, indicates where in the entire genome the current locus is. 
+
+##### Genome-Legend-Specific Directives
+
+* **`chromosome_fill_colors`** - *Object*  
+  Object with keys/values defining colors for `"light"` and `"dark"` for chromosome areas on the legend. Default value is `{ light: "rgb(155, 155, 188)", dark: "rgb(95, 95, 128)" }`.  
+
+* **`chromosome_label_colors`** - *Object*  
+  Object with keys/values defining colors for `"light"` and `"dark"` for chromosome area labels on the legend. Default value is `{ light: "rgb(120, 120, 186)", dark: "rgb(0, 0, 66)" }`.  
+
 #### Interval
 
 The **`interval`** Data Layer type implements a visualization of interval annotation track data. These data are expected to be objects with start and end positions that are to be rendered as simple positioned rectangles colored by a key.
 
 ##### Interval-Specific Directives
+
+* **`color`** - *See general definition above, Scalable*  
+  Defaults to `"#B8B8B8"`.  
+
+* **`fill_opacity`** - *See general definition above, Scalable*  
+  Defaults to `1`.  
 
 * **`always_hide_legend`** - *Boolean*  
   Whether or not to always hide the conventional legend. A conventional legend must be defined in the layout in order to generate an annotated y-axis to label tracks in a split-track configuration. By default (when this value is false), merging tracks together will hide any y-axis legend and show a conventional legend. Set this to true, however, to refrain from ever showing that conventional legend while still showing a y-axis-based legend in a split-track configuration. Defaults to `false`.  
@@ -342,6 +364,9 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
 
 * **`color`** - *See general definition above, Scalable*  
   Defaults to `"#888888"`.  
+
+* **`fill_opacity`** - *See general definition above, Scalable*  
+  Defaults to `1`.  
 
 * **`id_field`** - *String*  
   Which field, as defined in the `fields` array, is to be used as a unique identifier for individual scatter points. Defaults to `id`.  
