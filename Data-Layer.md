@@ -219,7 +219,7 @@ LocusZoom has the following Data Layer types defined in the core:
 
 * [Forest](#forest)
 * [Genes](#genes)
-* [Genome Legend](#genome_legend)
+* [Genome Legend](#genome-legend)
 * [Interval](#interval)
 * [Line](#line)
 * [Scatter](#scatter)
