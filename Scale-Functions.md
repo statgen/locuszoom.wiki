@@ -37,8 +37,7 @@ The layout for the association data layer needs to specify shapes, colors, and s
       "field": "ld:isrefvar",
       "parameters": {
         "field_value": 1,
-        "then":
-        "#9632b8"
+        "then": "#9632b8"
       }
     },
     {
@@ -48,7 +47,7 @@ The layout for the association data layer needs to specify shapes, colors, and s
         "breaks": [0,0.2,0.4,0.6,0.8],
         "values": ["#357ebd","#46b8da","#5cb85c","#eea236","#d43f3a"]
       }
-    }
+    },
     "#B8B8B8"
   ],
   ...
