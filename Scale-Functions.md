@@ -67,7 +67,9 @@ Any time the documentation for a layout directive denotes that parameter as *Sca
 
 ## Layout Structure
 
-Scale functions can appear in a layout (data layer, panel... any part of a layout that is explicitly documented as *Scalable*) and should appear in this general structure:
+Scale functions can appear in a layout (data layer, panel... any part of a layout that is explicitly documented as *Scalable*).
+
+If a scale function is intended to operate on a single field then the field name must be explicitly defined in the layout along with the function's name and additional parameters:
 
 ```javascript
 {
@@ -76,6 +78,17 @@ Scale functions can appear in a layout (data layer, panel... any part of a layou
   paramters: { ... }       // parameters object to supply as controls to the scale function
 }
 ```
+
+However some scale functions may instead operate on more than one field, in which case a field value should not be defined:
+
+```javascript
+{
+  scale_function: "name",  // the name of the scale function
+  paramters: { ... }       // parameters object to supply as controls to the scale function
+}
+```
+
+In this form the input to the scale function is the entire data element. As of this writing all built-in scale functions (documented below) take a single field and have relatively simple operation. If more complex operation is needed, including any operation involving more than one field on the data element, define a custom scale function and invoke it without specifying a field name in order for the entire data element to be the input.
 
 ## Built-in Scale Functions
 
