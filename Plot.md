@@ -156,6 +156,9 @@ var layout = {
   Whether and the LocusZoom plot should automatically resize itself to fill the width of its containing element while maintaining its aspect ratio. When set to true, as the containing element of a plot changes size (e.g. when the browser window is resized, mobile device is flipped portrait/landscape, etc.) the plot will, in most browser environments, automatically detect the change and redraw the plot to fill the newly available width while maintaining the existing plot aspect ratio (within the bounds set by the layout minimums). Defaults to `true`.  
   **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
 
+* **`mouse_guide`** - *Boolean*
+  Whether to always show horizontal and vertical dotted lines that intersect at the current location of the mouse pointer.  Defaults to `true`.
+
 #### Complex Object Layout Directives
 
 The following layout directives may be arbitrarily complex so have been broken out to their own pages.
