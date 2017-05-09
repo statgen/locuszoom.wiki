@@ -222,6 +222,7 @@ LocusZoom has the following Data Layer types defined in the core:
 * [Genome Legend](#genome-legend)
 * [Interval](#interval)
 * [Line](#line)
+* [Orthogonal Line](#orthogonal-line)
 * [Scatter](#scatter)
 
 #### Forest
@@ -353,6 +354,31 @@ The **`line`** Data Layer type implements a standard line plot. It implements a 
 {
   "fill": "transparent",
   "stroke-width": "2px"
+}
+```
+
+#### Orthogonal Line
+
+The **`orthogonal_line`** Data Layer type implements a straight line that is orthogonal to the axes - that is, vertical or horizontal. standard line plot. It implements a custom tool tip rendering function to position a tool tip (if defined) that updates with new values as the mouse moves along the rendered line.
+
+##### Orthogonal-Line-Specific Directives
+
+* **`orientation`** - *String: "horizontal" or "vertical"*
+  Whether to render the line horizontally or vertically. Defaults to `"horizontal"`.
+
+* **`offset`** - *Number*  
+  Offset from the axis (i.e. where the line should be positioned, relative to the data). For horizontal lines this will be relative to the data tied to the selected x-axis, and for vertical lines this will be relative to the data tied to the specified y-axis (e.g. `1` or `2`, as defined in the data layer layout `x_axis` or `y_axis` object). Defaults to `0`.
+
+* **`style`** - *Object*  
+  CSS styles built as an object to be applied to the line directly using d3's `style()` method (documentation [here](https://github.com/d3/d3/wiki/Selections#style)).
+
+  Defaults to:
+
+```javascript
+{
+  "stroke": "#D3D3D3",
+  "stroke-width": "3px",
+  "stroke-dasharray": "10px 10px"
 }
 ```
 
