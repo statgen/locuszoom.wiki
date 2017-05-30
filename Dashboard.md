@@ -152,7 +152,7 @@ Renders button with arbitrary text that, when clicked, toggles the appearance of
 ```javascript
 {
   type: "menu",
-  button_html: "Click Me"
+  button_html: "Click Me",
   button_title: "Description to show on mouse over",
   menu_html: "Lorem ipsum dolor sit amet",
   position: "left"
