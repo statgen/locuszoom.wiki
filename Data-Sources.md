@@ -103,3 +103,23 @@ The parameters passed to `getData` are
 As mentioned before, instead of just returning data, we are adding it to the data "chain." The `chain` is an object with a `header` and `body`. Metadata or important parameters about the request go in the header and the data used for plotting should go in the body.
 
 The requesting and parsing of responses should always return `Promise` objects in order to coordinate interactions between sources. 
+
+## Using Local Files as Data Sources
+
+A simple approach to consuming data from local files is to use a local file path as the `url` parameter in any data source. For an example of this refer to this block in [index.html](https://github.com/statgen/locuszoom/blob/v0.5.6/index.html#L194-L200):
+
+```javascript
+apiBase = window.location.origin + window.location.pathname.substr(0, window.location.pathname.length - "demo.html".length) + "staticdata/";
+data_sources = new LocusZoom.DataSources()
+    .add("assoc", ["AssociationLZ", {url: apiBase + "assoc_10_114550452-115067678.json?", params: {analysis: 3, id_field: "variant"}}])
+    .add("ld", ["LDLZ", { url: apiBase + "ld_10_114550452-115067678.json?" }])
+    .add("gene", ["GeneLZ", { url: apiBase + "genes_10_114550452-115067678.json?" }])
+    .add("recomb", ["RecombLZ", { url: apiBase + "recomb_10_114550452-115067678.json?" }])
+    .add("constraint", ["GeneConstraintLZ", {  url: apiBase + "constraint_10_114550452-115067678.json?" }]);
+```
+
+Here the data for five different data sources of different types are loaded from [static JSON files](https://github.com/statgen/locuszoom/tree/v0.5.6/staticdata) in the repo. This example can be seen in practice one of two ways:
+
+1. Clone this repo and navigate to `index.html` locally (e.g. `file:///path/to/locuszoom/index.html` or `http://localhost/locuszoom/index.html`)
+2. See [http://statgen.github.io/locuszoom/index.html?offline=1](http://statgen.github.io/locuszoom/index.html?offline=1) (a hosted version of the full repo)
+
