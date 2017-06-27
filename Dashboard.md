@@ -53,8 +53,8 @@ LocusZoom has the following Dashboard Components pre-defined:
 * [Region Scale](#region-scale)
 * [Download](#download)
 * [Remove Panel](#remove_panel)
-* [Move Panel Up](#move_panel_up)
-* [Move Panel Down](#move_panel_down)
+* [Move Panel Up](#move-panel-up)
+* [Move Panel Down](#move-panel-down)
 * [Menu](#menu)
 * [Covariates Model](#covariates-model)
 
