@@ -402,3 +402,19 @@ The **`scatter`** Data Layer type implements a standard scatter plot. It impleme
 
 * **`point_shape`** - *String, Scalable*  
   Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".  
+
+#### Category scatter
+The **`category_scatter`** data layer type is a special type of scatter plot, which inherits all the configuration and settings of a traditional `scatter` layer. This type of plot is used when you have an array of records, and would like to arrange them into nicely labeled groups based on a common field (see [PheWAS scatter example](http://statgen.github.io/locuszoom/examples/phewas_scatter.html).
+
+##### Unique directives
+Used properly, you will not need to specify explicit tick marks or group names; the `category_scatter` layer will calculate this all for you automatically. However, this does require some special configuration:
+
+* **`x_axis.category_field`** - *String*
+  Which field, as defined in the `fields` array, is to be used in forming the groups. Must be provided for the data layer to work.
+
+##### Special interactions with parent panels
+The `category_scatter` layer has the ability to identify groups, and to inform the parent panel what axis labels/ ticks it will need. This does introduces a small bit of added complexity, as the datalayer has the unique feature of respecting certain configuration that gets provided by the *parent panel*.
+
+* **`<panel>.axes.<axis>.ticks`** - *Object* Normally, a panel provides an array of ticks, each with their own configuration. If the parent panel passes an object of configuration parameters, this will represent a single set of default styles applied to every tick mark produced by the data layer. Ultimately, the panel is responsible for drawing the axis, and so any tick display settings specified by the panel will override default display choices suggested by the datalayer.
+
+  * **`...ticks.position`** - *String* ('left'|'center'|'right') The panel can tell the datalayer where it wants ticks to appear- either aligned with one edge of the category region, or centered in the range. (if no option is specified, defaults to "left") 
