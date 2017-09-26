@@ -14,6 +14,9 @@ Once a plot has been created (e.g. the value returned from `LocusZoom.populate()
 * **`plot.removePanel(id)`**  
   Remove a panel by ID (*string*). Will automatically update the dimensions of the plot to account for the panel's removal.  
 
+* **`plot.clearPanelData([id, mode])`**
+  Clear all state, tooltips, and other persisted data associated with one (or all) panel(s) in the plot. Clears only one panel if an ID (*string*) is passed, otherwise clears all panels. This method exposes internal logic, but it can be useful if your custom plot displays totally new data region on an existing panel (eg via links on the page to interesting regions). To take advantage of this functionally, call it with `mode` = `"reset"`.  (`plot.clearPanelData(panelID, "reset")`)
+
 * **`plot.setDimensions([width, height])`**  
   Set the total dimensions for the plot. If passed with no arguments will calculate optimal size based on layout directives and the available area on the page. If passed discrete width (*number*) and height (*number*) will attempt to resize the plot to them, but may be limited by minimum dimensions defined on the plot or panels.  
 
