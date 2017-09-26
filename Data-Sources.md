@@ -16,6 +16,7 @@ LocusZoom comes with objects that are set up to handle data that conform to our 
 | LocusZoom.Data.RecombinationRateSource | "RecombLZ" |
 | LocusZoom.Data.IntervalSource | "IntervalLZ" |
 | LocusZoom.Data.StaticSource | "StaticJSON" |
+| LocusZoom.Data.PheWASSource | "PheWASLZ" |
 
 You can either create objects using the full class name
 
