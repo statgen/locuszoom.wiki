@@ -224,6 +224,7 @@ LocusZoom has the following Data Layer types defined in the core:
 * [Line](#line)
 * [Orthogonal Line](#orthogonal-line)
 * [Scatter](#scatter)
+* [Category scatter](#category-scatter)
 
 #### Forest
 
@@ -418,3 +419,17 @@ The `category_scatter` layer has the ability to identify groups, and to inform t
 * **`<panel>.axes.<axis>.ticks`** - *Object* Normally, a panel provides an array of ticks, each with their own configuration. If the parent panel passes an object of configuration parameters, this will represent a single set of default styles applied to every tick mark produced by the data layer. Ultimately, the panel is responsible for drawing the axis, and so any tick display settings specified by the panel will override default display choices suggested by the datalayer.
 
   * **`...ticks.position`** - *String* ('left'|'center'|'right') The panel can tell the datalayer where it wants ticks to appear- either aligned with one edge of the category region, or centered in the range. (if no option is specified, defaults to "left") 
+
+## Adding custom methods and functionality
+We make every effort to provide a range of configurable plot types as part of core LocusZoom. Should you need to modify or extend part of a DataLayer in code, these additional helpers might be useful.
+
+### Registering a new kind of datalayer
+- **`LocusZoom.DataLayers.add(name, constructor)`**
+  Register a new datalayer of the specified name (*String*), with the specified constructor (*function*). This layer will automatically inherit all properties and methods from the base `DataLayer` class.
+
+- **`LocusZoom.DataLayers.extend(parent_name, name, overrides)`** 
+  Useful when adding custom code to slightly modify an existing layer type. This method will create a new type of datalayer that builds on functionality of a premade type, as specified by parent_name (*String*). It will create and register a new layer with the provided name (*String*), and add all methods and properties in overrides (*object*) to the prototype of the newly created DataLayer class.
+
+### Communicating with plot elements outside the datalayer
+- **`DataLayer.getTicks(config)`
+  In some cases, a datalayer may need to customize the positions or display of tick marks in the parent panel. It can do so by implementing `getTicks`, and returning an array of objects with tick configuration parameters. The panel will generally use these suggestions, unless they are overridden with explicit tick marks in the panel layout object.
