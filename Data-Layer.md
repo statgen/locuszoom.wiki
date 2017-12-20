@@ -334,6 +334,16 @@ The **`interval`** Data Layer type implements a visualization of interval annota
 * **`track_vertical_spacing`** - *Number*  
   Vertical space between tracks, in pixels, in which nothing will be rendered. Defaults to `3`.  
 
+#### Annotation track
+The **`annotation_track`** layer implements a track that identifies specific points of interest. This can be used to help show more types of information than can be conveyed by color or shape alone- for example, it can be used to annotate the members of a credible set alongside a plot that is colored by LD value. Common configuration options such as `fields`, `color`, and `tooltip` are supported.
+
+##### Annotation-specific directives
+* **`x_axis.field`** - *String* 
+  Specify the field (such as position) used to position the point along the track
+
+* **`filters`** - *Array*
+  Specify the criteria used to select which points are drawn for annotations. All of the specified criteria must be satisfied for the data element to be drawn on the annotation track. Each element of the array is an array of strings, such as `[filename, value]` to test for equality, or `[fieldname, comparison_operator, value]` for richer operations (`<, <=, =, >=, >, %`).
+
 #### Line
 
 The **`line`** Data Layer type implements a standard line plot. It implements a custom tool tip rendering function to position a tool tip (if defined) that updates with new values as the mouse moves along the rendered line.
