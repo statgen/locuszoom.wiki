@@ -57,6 +57,7 @@ LocusZoom has the following Dashboard Components pre-defined:
 * [Move Panel Down](#move-panel-down)
 * [Menu](#menu)
 * [Covariates Model](#covariates-model)
+* [Display options](#display-options)
 
 #### Title
 
@@ -220,3 +221,33 @@ The instantiation of this component will also create a `CovariatesModel` object 
 
 * **`plot.CovariatesModel.button`**  
   Reference to the button object contained within the dashboard component. The button object contains the menu.  
+
+
+#### Display Options
+This panel-level dashboard widget creates a button that lets the user change between several different (pre-set) display options. For example, points can be colored based on different fields, or the same data can be drawn according to different size or coloring schemes. (solid color, gradient, etc)
+
+##### Unique directives
+* **`button_html`** - *String*
+  Text or HTML to display for the button caption
+
+* **`button_title`** - *String*
+  Mouseover text for the button
+
+* **`layer_name`** - *String*
+  The name of the data layer that this button controls. A given set of display options will only control one data layer within the panel where the button lives.
+
+* **`default_config_display_name`** - *String*
+  The display options button automatically captures the original coloring configuration for the data layer, so as to avoid duplication. This option controls what name is used to refer to that coloring configuration on the dropdown with a list of display choices.
+
+* **`fields_whitelist`** - *Array*, Optional
+  By default, the display_options dropdown knows how to control some of the most common display settings used by data layers. If your data layer has custom configuration, you can override the list of known fields, and the button will then attempt to find (or set) layout keys with matching names. If this field is omitted, the default fields that can be controlled are:   `"color", "fill_opacity", "label", "legend", "point_shape", "point_size", "tooltip", "tooltip_positioning"`.
+
+* **`options`** - *Array*
+  Specify a series of ways that the plot can be drawn. Each option is an object with the keys specified below.
+
+##### Options specification
+* **`display_name`** - *String*
+  The human-friendly label to show when referring to this option in the dropdown.
+
+* **`display`** - *Object*
+  Specify a set of standard layout directives for each data point, for the fields this button knows how to control (as set in `fields_whitelist`, above). Each key supports the full syntax and power available to these options in a data layer, including scalable parameters. For example: colors can be a gradient, and point size / shape can be controlled conditionally based on field value.
