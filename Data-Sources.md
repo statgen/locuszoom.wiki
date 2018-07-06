@@ -102,7 +102,11 @@ Sometimes, however, more customization will be required than just creating a `ge
 			fetchRequest(state, chain, fields)
 			    getURL(state, chain, fields)
         parseResponse(resp, chain, fields, outnames, transformations)
-		    parseData(data, fields, outnames, transformations)
+		normalizeResponse(data)
+		annotateData(data, chain)
+		extractFields(data, fields, outnames, trans)
+		combineChainBody(data, chain, fields, outnames)
+
 
 You can choose to re-implement any of these default behaviors. Or you can just write your own `getData` function. The only requirement is that this function return another function which takes a `chain` as a parameter and returns a `chain`.
 
@@ -115,6 +119,13 @@ The parameters passed to `getData` are
 As mentioned before, instead of just returning data, we are adding it to the data "chain." The `chain` is an object with a `header` and `body`. Metadata or important parameters about the request go in the header and the data used for plotting should go in the body.
 
 The requesting and parsing of responses should always return `Promise` objects in order to coordinate interactions between sources. 
+
+The default `parseResponse` logic assumes that the server response is a JSON-serialized payload. To help you re-use code, the parsing process is broken into 4 steps with hooks to control each piece separately. Each method can return either a value or a promise.
+
+- `normalizeResponse(data)`: Converts the server response into a standard format: an array with one object per datapoint.
+- `annotateData(data, chain)`: Modify the content of the fields returned. This can be used to perform calculations (to add information not present in the server response) or do minor cleanup on individual values.
+- `extractFields(data, fields, outnames, trans)`: Creates the final set of information that would be returned by just this source, including applying any transformation functions (eg `logtoscinotation`).
+- `combineChainBody(data, chain, fields, outnames)`: Combine the information from this source with previous sources to create a single combined response. This method is used by sources like LD and connectors.
 
 ## Using Local Files as Data Sources
 
