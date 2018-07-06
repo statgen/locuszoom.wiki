@@ -75,14 +75,17 @@ The following plot-level events are currently supported:
 * `layout_changed` - context: plot  
   Any aspect of the plot's layout (including dimensions or state) has changed.  
 
-* `data_requested` - context: plot  
+* `data_requested`
   A request for new data from any data source anywhere in the plot has been made.  
 
-* `data_rendered` - context: plot  
+* `data_rendered`
   Data from a request has been received and rendered.  
 
-* `element_clicked` - context: element
+* `element_clicked` - receives the `data` associated with the element.
   A data element in any of the plots panels has been clicked.
+
+* `element_selection` - receives several pieces of `data` associated with the element: `{ element: element_data, active: toggle }`
+  A selectable data element in any of the plot's data layers has changed selection status (eg a gene has been clicked to show tooltip). The event identifies whether the element is being selected or deselected.
 
 To register a hook for any of these events use the plot's **`on()`** method like so:
 
@@ -98,7 +101,9 @@ plot.on("data_rendered", function(){
 
 In the above example we log to the console a message containing the plot's ID whenever data is requested and subsequently rendered.
 
-There can be arbitrarily many functions registered to the same event. They will be executed in then order they were registered. The `this` context bound to each event hook function is dependent on the type of event, as denoted above. For example, when `data_requested` is emitted the context for `this` in the event hook will be the plot itself, but when `element_clicked` is emitted the context for `this` in the event hook will be the element that was clicked.
+There can be arbitrarily many functions registered to the same event. They will be executed in the order they were registered. The `this` context bound to each event hook function is the plot where the listener was attached. Because events can be bubbled up from panels, the plot is a convenient single place to listen to all events from the plot.
+
+Each event listener function can accept a single argument of the format `{sourceID: panel_name_str, data: eventData}`, where the data is specified per type of event. The `sourceID` is useful for event hooks that want to filter for a particular kind of data- eg "the element that was clicked was in one of the association panels, rather than one of the interval tracks".
 
 ## Plot Layout
 
