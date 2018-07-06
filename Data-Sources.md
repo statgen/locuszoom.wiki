@@ -59,7 +59,18 @@ When you retrieve data for your data layers, you can combine data from different
     var requestor = new LocusZoom.DataRequestor(data_sources);
 	requestor.getData(state, ["trait:position","trait:id", "trait:pvalue","ld:best"]);
 	
-Here the data will be first requested from the "trait" data source. Then, after that data has been processed, that data will be passed to the "ld" source and that information can be used to make a request for more data. In the case of "ld:best", the data source can look at the p-values returned by the association source, find the most significant p-value, and then calcualte the LD between that variant and the rest of the variants. This passing of data is called the "chain". It's just an object with a header and body. Each data source is responsible for updating the chain object with data requested from it.
+Here the data will be first requested from the "trait" data source. Then, after that data has been processed, the response from the first source will be passed to the "ld" source, and that information can be used to make a request for more data. In the case of "ld:best", the data source can look at the p-values returned by the association source, find the most significant p-value, and then calcualte the LD between that variant and the rest of the variants. This passing of data is called the "chain". It's just an object with a header and body. Each data source is responsible for updating the chain object with data requested from it.
+
+### Advanced usage: Connectors and chain.discrete
+In most cases, because the second source (LD) is responsible for building the combined response, it would need to know something about the source that preceded it. For endpoints that are only ever used together, this works well.
+
+If you need to write a single data source that is used in many different ways (like annotating two different kinds of data layer, or drawing a table), this is possible, if a bit complex. After each source is parsed, the response that would be returned by just that source will be stored in `chain.discrete`. If a chain requests three sources, the third source can manipulate all of the data from both sources by reading from `chain.discrete`. By comparison, `chain.body` would only contain the information that the second source chose to return.
+
+Data layers only ever see the combined response body, and do not receive a copy of `chain.discrete`.
+
+If you expect a particular data source to be reused often, you can keep it independent of other data using `ConnectorSource`s. This is a source that does not have data of its own, but uses the `combineChainBody` method to specify how to combine arbitrary sources. This is the strategy used by aggregation tests.
+
+Because Connectors are also a data source, the fields array would need to specify the connector as a final data source, after making requests from each of its dependencies. For example, `['source1:pvalue', 'source2:ld', 'connector:all']`.
 
 ## Creating Your Own Data Source
 
