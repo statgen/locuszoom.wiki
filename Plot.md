@@ -23,6 +23,8 @@ Once a plot has been created (e.g. the value returned from `LocusZoom.populate()
 * **`plot.applyState(state)`**  
   Accepts a state (*object*) to be applied to the plot's layout. Properties of the state argument are merged with the existing [[State]] on the plot. This triggers requests to get new data for the updated state values across all panels and emits a `data_requested` event.  
 
+* **`plot.subscribeToData(fields, success_callback, opts)`**: Using the same mechanisms as an LZ data layer, let arbitrary parts of the page listen for new data. When data is received, calls `success_callback` with the resulting payload. This can be used to do things like draw tables or companion visualizations on the page, and have them automatically update to stay in sync as the user clicks or pans across the plot. Allowed options are `onerror` (an error handler callback) and `discrete` (returns the separate responses from each source rather than combining: eg _chain.discrete_ instead of _chain.body_).
+
 * **`plot.refresh()`**  
   Shortcut to apply an empty state object with `applyState`. In other words this triggers a call to request all data for the plot using all existing state values, essentially re-requesting and re-rendering all existing data.  
 
