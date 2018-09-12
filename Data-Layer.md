@@ -251,10 +251,10 @@ The **`forest`** Data Layer type implements a standard forest plot, including su
   Object defining the fields define the start and end of confidence intervals for each data point. Leave undefined or set to `false` to prevent confidence interval data from being rendered.  
 
   * **`start_field`** - *String*  
-    Which field to interpret as the start value for the confidence interval. Defaults to "ci_start".  
+    Which field to interpret as the start value for the confidence interval. Defaults to "ci_start".  For every data point, the value in this field must always be smaller than the value of `end_field`.
 
   * **`end_field`** - *String*  
-    Which field to interpret as the end value for the confidence interval. Defaults to "ci_start".  
+    Which field to interpret as the end value for the confidence interval. Defaults to "ci_end".
 
 * **`show_no_significance_line`** - *Boolean*  
   Whether to show a line of no significance. Defaults to `true`.  
