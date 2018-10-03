@@ -348,6 +348,8 @@ The **`annotation_track`** layer implements a track that identifies specific poi
 
 The **`line`** Data Layer type implements a standard line plot. It implements a custom tool tip rendering function to position a tool tip (if defined) that updates with new values as the mouse moves along the rendered line.
 
+This layer can also be used to draw filled curves, using custom layout directives.
+
 ##### Line-Specific Directives
 
 * **`hitarea_width`** - *Number*  
@@ -367,6 +369,8 @@ The **`line`** Data Layer type implements a standard line plot. It implements a 
   "stroke-width": "2px"
 }
 ```
+
+If a `fill` color is specified, this will be drawn as a filled curve.
 
 #### Orthogonal Line
 
