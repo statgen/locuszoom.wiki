@@ -41,6 +41,9 @@ These directives are commonly implemented across several or all data layer types
   * **`(x|y)_axis.field`** - *String*  
     Name of the field to map to the axis. The field name used here should also be present in **`data_layer.fields`**.  
 
+  * **`x_axis.extent`** - *String* 
+    This accepts a single special value, *`state`*, which causes the extent to be determined from the value specified in the plot state (`start` and `end` parameters). This is useful for drawing a set of panels to reflect a particular genomic region. This value only works for the x-axis.
+
   * **`y_axis.axis`** - *Number: 1 or 2*  
     Number signifying which of the two available y axes to bind this data layer. **Only values `1` (left y-axis) and `2` (right y-axis) are valid.** If not set, or set to any value other than `1` or `2`, this value will default to `1`.  
 
