@@ -52,9 +52,11 @@ LocusZoom has the following Dashboard Components pre-defined:
 * [Dimensions](#dimensions)
 * [Region Scale](#region-scale)
 * [Download](#download)
-* [Remove Panel](#remove_panel)
+* [Toggle Legend](#toggle-legend)
+* [Remove Panel](#remove-panel)
 * [Move Panel Up](#move-panel-up)
 * [Move Panel Down](#move-panel-down)
+* [Resize to Data](#resize-to-data)
 * [Menu](#menu)
 * [Covariates Model](#covariates-model)
 * [Display options](#display-options)
@@ -110,6 +112,16 @@ Renders a button to allow for downloading the current plot as an SVG image. Exam
 }
 ```
 
+### Toggle Legend
+Renders a button that toggles display of the legend for the current panel. **Will only work on panel dashboards.**
+
+```javascript
+{
+    type: "toggle_legend",
+    position: "right"
+}
+```
+
 #### Remove Panel
 
 Renders a button that will remove the parent panel from the plot. **Will only work on panel dashboards.** Example:
@@ -143,6 +155,16 @@ Renders a button to allow for moving the panel down relative to other panels in 
   type: "move_panel_down",
   color: "blue",
   position: "right"
+}
+```
+
+#### Resize to data
+Renders a button that resizes the panel to fit all available data. Useful for tracks such as genes, where an arbitrary amount of data may be shown in an initially fixed height. **Will only work on panel dashboards.**
+
+```javascript
+{
+    type: "resize_to_data",
+    position: "right"
 }
 ```
 
