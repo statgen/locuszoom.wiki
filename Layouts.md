@@ -33,7 +33,7 @@ var layout = {
 var plot = LocusZoom.populate("#element", datasources, layout);
 ```
 
-## Pre-Defined / Stored Layouts
+## Using Pre-Defined / Stored Layouts
 
 The LocusZoom library comes with a variety of pre-defined layouts that can serve as completed plug-and-play layouts or as partial layouts to be modified as a jumping-off point.
 
@@ -113,8 +113,8 @@ Object {width: 1000, min_width: 400, height: 1000}
 
 Note that the same method is used internally when using `LocusZoom.Layouts.get()` and passing a modifications object (the stored layout being the baseline and the modifications being the customizations to apply).
 
+## Advanced features
 ### Dynamic Namespacing
-
 As described in [[Data Sources]], individual data sources must be *namespaced* if more than one are in use in a single plot. This usually manifests at the lowest levels in layout directives where field names are defined. For instance, when using a [[scatter data layer|Data-Layer#scatter]] it's necessary to set the `id_field` directive on the data layer layout to the field coming back from the data source to be interpreted as the unique identifier for the datum, but if the data source going into the scatter data layer is namespaced then that namespace must present on this directive, as well as all values defined in the `fields` array.
 
 The Layouts object provides a shortcut for doing this in an automated way when getting stored layouts. To begin, it's possible to see which elements of a stored layout are namespaced and how by passing `unnamespaced: true` in the modifications object:
@@ -190,3 +190,10 @@ Object {
   fields: ["x", "foo:y", "bar:z"],
 }
 ```
+
+### Conditional expressions
+Sometimes, it is useful to only show a value when certain conditions are met. For example, a tooltip might have an additional field that is only displayed for certain datapoints.
+
+`{{#if field_name}} Conditional text {{/if}}` will insert the contents of the tag only if the value exists. Since this only checks that a value exists for that datapoint at all, **variables with a value of 0 will be evaluated as true**. This can be used with namespaced values such as `{{#if assoc:field}}`.
+
+Any dynamic namespacing will be applied when the layout is first retrieved- in the original layout, the dynamic namespace would be defined as `{{#if {{namespace[assoc]}}field}}`.
