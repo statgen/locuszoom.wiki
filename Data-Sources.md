@@ -12,6 +12,7 @@ LocusZoom comes with objects that are set up to handle data that conform to our 
 | ---- | ---- |
 | LocusZoom.Data.AssociationSource | "AssociationLZ" |
 | LocusZoom.Data.LDSource | "LDLZ" |
+| LocusZoom.Data.LDSource2 | "LDLZ2" |
 | LocusZoom.Data.GeneSource | "GeneLZ" |
 | LocusZoom.Data.RecombinationRateSource | "RecombLZ" |
 | LocusZoom.Data.IntervalSource | "IntervalLZ" |
@@ -29,6 +30,8 @@ or you can create them from the `LocusZoom.KnownDataSources` object using the sh
     var ds = LocusZoom.KnownDataSources.create("AssociationLZ", "http://url.com")
 	# or, using "new"
 	var ds = new (LocusZoom.KnownDataSources.get("AssociationLZ"))("http://url.com")
+
+You may notice that there are two choices for LD source. This is because the original API has been replaced with the Michigan [LDServer](https://github.com/statgen/LDServer). The old source was preserved for backwards compatibility, but the `LDLZ2` source is compatible with the new API (including standalone LDServer installations).
 	
 We discuss how to create your own data sources below.
 
@@ -55,7 +58,7 @@ When you retrieve data for your data layers, you can combine data from different
 
 	var data_sources = new LocusZoom.DataSources();
     data_sources.add("trait", ["AssociationLZ", "http://server.com/api/single/"]);
-	data_sources.add("ld", ["LDLZ", "http://server.com/api/single/"]);
+	data_sources.add("ld", ["LDLZ2", { url: "https://server.com/ld/", params: { source: '1000G', build: 'GRCh37', population: 'ALL' } }]);
     var requestor = new LocusZoom.DataRequestor(data_sources);
 	requestor.getData(state, ["trait:position","trait:id", "trait:pvalue","ld:best"]);
 	
