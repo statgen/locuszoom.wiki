@@ -308,6 +308,9 @@ This panel-level dashboard widget creates a button that lets the user change bet
 
 #### Set state
 Set a particular field in `plot.state` to a specific value. Since some data sources and rendering options depend on the value of a field in `plot.state`, this can be used to modify requests dynamically- eg, to let users select a custom LD panel. (the built-in predefined dashboard button `ldlz2_pop_selector` is a special case of this widget)
+
+Because this sets global options (plot.state), this button **will only work on plot dashboards**.
+
 ```javascript
 {
 
