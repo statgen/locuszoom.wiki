@@ -60,6 +60,7 @@ LocusZoom has the following Dashboard Components pre-defined:
 * [Menu](#menu)
 * [Covariates Model](#covariates-model)
 * [Display options](#display-options)
+* [Set state](#set-state)
 
 #### Title
 
@@ -111,6 +112,13 @@ Renders a button to allow for downloading the current plot as an SVG image. Exam
   position: "left"
 }
 ```
+##### Unique directives
+* **`button_html`** - *String*
+  Text or HTML to display for the button caption
+* **`button_title`** - *String*  
+  Value of the title attribute for the button (shown by browsers automatically on hover, i.e. help text).
+* **`filename`**- *String*
+  The filename to use when saving the plot (default: locuszoom.svg)
 
 ### Toggle Legend
 Renders a button that toggles display of the legend for the current panel. **Will only work on panel dashboards.**
@@ -167,6 +175,12 @@ Renders a button that resizes the panel to fit all available data. Useful for tr
     position: "right"
 }
 ```
+
+##### Unique directives 
+* **`button_html`** - *String*
+  Text or HTML to display for the button caption
+* **`button_title`** - *String*  
+  Value of the title attribute for the button (shown by browsers automatically on hover, i.e. help text).
 
 #### Menu
 
@@ -248,6 +262,24 @@ The instantiation of this component will also create a `CovariatesModel` object 
 #### Display Options
 This panel-level dashboard widget creates a button that lets the user change between several different (pre-set) display options. For example, points can be colored based on different fields, or the same data can be drawn according to different size or coloring schemes. (solid color, gradient, etc)
 
+```javascript
+{
+    type: 'display_options',
+    position: 'right',
+    color: 'blue',
+    // Below: special config specific to this widget
+    button_html: 'Display options...',
+    button_title: 'Control how plot items are displayed',
+    layer_name: 'associationpvaluescatalog',
+    default_config_display_name: 'Basic plot (default)', // display name for the default plot color option (allow user to revert to plot defaults without duplicating here)
+    options: [{
+        display_name: "First option",
+        display: {
+            color: "#FF0000"
+        }
+    }]
+```
+
 ##### Unique directives
 * **`button_html`** - *String*
   Text or HTML to display for the button caption
@@ -273,3 +305,40 @@ This panel-level dashboard widget creates a button that lets the user change bet
 
 * **`display`** - *Object*
   Specify a set of standard layout directives for each data point, for the fields this button knows how to control (as set in `fields_whitelist`, above). Each key supports the full syntax and power available to these options in a data layer, including scalable parameters. For example: colors can be a gradient, and point size / shape can be controlled conditionally based on field value.
+
+#### Set state
+Set a particular field in `plot.state` to a specific value. Since some data sources and rendering options depend on the value of a field in `plot.state`, this can be used to modify requests dynamically- eg, to let users select a custom LD panel. (the built-in predefined dashboard button `ldlz2_pop_selector` is a special case of this widget)
+```javascript
+{
+
+    type: 'set_state',
+    position: 'right',
+    color: 'blue',
+    button_html: 'LD Population: ',
+    show_selected: true,
+    button_title: 'Select LD Population: ',
+    state_field: 'ld_pop',
+    // This list below is hardcoded to work with the UMich LDServer, default 1000G populations
+    //  It can be customized to work with other LD servers that specify population differently
+    // https://portaldev.sph.umich.edu/ld/genome_builds/GRCh37/references/1000G/populations
+    options: [
+        { display_name: 'ALL (default)', value: 'ALL' },
+        { display_name: 'AFR', value: 'AFR' },
+        { display_name: 'AMR', value: 'AMR' },
+        { display_name: 'EAS', value: 'EAS' },
+        { display_name: 'EUR', value: 'EUR' },
+        { display_name: 'SAS', value: 'SAS' }
+    ]
+}
+```
+##### Unique directives 
+* **`button_html`** - *String*
+  Text or HTML to display for the button caption
+* **`button_title`** - *String*  
+  Value of the title attribute for the button (shown by browsers automatically on hover, i.e. help text).
+* **`show_selected`** - *Boolean*
+  Whether to show the selected value as part of the button label (default `false`)
+* **`state_field`**- *String*
+  The name of the field in `plot.state` that is controlled by this button
+* **`options`**- *Array*
+  An array of objects. Each option is an object that specifies `display_name` (shown in the UI) and `value` (saved in plot.state when the option is selected).
