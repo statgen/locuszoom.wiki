@@ -173,7 +173,7 @@ Downside: it might select different colors for similar concepts across panels, o
 
 ### Data sources provided
 - *IntervalLZ* : A data source that fetches interval information according to the format of the [Portaldev API](https://portaldev.sph.umich.edu/docs/api/v1/#interval-annotations). Accepts url, and a single param (`source`).
-* [Covariates Model](#covariates-model) 
+
 
 ## Tabix Source Extension
 **Additional dependencies required**: [Tabix reader](https://www.npmjs.com/package/tabix-reader)
