@@ -1,51 +1,36 @@
-> [[API Reference|Home]] ▸ **Data Sources**
+> [[API Reference|Home]] ▸ **Adapters**
 
-# Data Sources
+# Adapters
 
-LocusZoom is designed to pull together data from different data sources and merge it together before plotting. LocusZoom is initialized with a `DataSources` object which contains a collection of `DataSource` objects with a unique namespace string. These `DataSource` objects are typically pulled from the `KnownDataSources` collection. Data retrieval is managed by the `DataRequestor` object internally within the LocusZoom object.
+LocusZoom is designed to pull together data from different locations and merge it together before plotting. LocusZoom is initialized with a `DataSources` object which contains a collection of `Adapter` objects with a unique namespace string. These `Adapter` objects are typically pulled from the `LocusZoom.Adapters` central registry of available data providers.
 
-## Known Data Sources
+## Known Adapters
 
 LocusZoom comes with objects that are set up to handle data that conform to our [data sharing API](http://portaldev.sph.umich.edu/docs/api/v1/). For the different endpoints described  in the documentation, we have create objects that will take care of forming request and parsing the response data. These objects are managed by the `LocusZoom.KnownDataSources` object.
 
 | Class Name | Short Name |
 | ---- | ---- |
-| LocusZoom.Data.AssociationSource | "AssociationLZ" |
-| LocusZoom.Data.LDSource | "LDLZ" |
-| LocusZoom.Data.LDSource2 | "LDLZ2" |
-| LocusZoom.Data.GeneSource | "GeneLZ" |
-| LocusZoom.Data.RecombinationRateSource | "RecombLZ" |
-| LocusZoom.Data.StaticSource | "StaticJSON" |
-| LocusZoom.Data.PheWASSource | "PheWASLZ" |
+| AssociationSource | "AssociationLZ" |
+| LDServer | "LDServer" |
+| GeneSource | "GeneLZ" |
+| RecombinationRateSource | "RecombLZ" |
+| StaticSource | "StaticJSON" |
+| PheWASSource | "PheWASLZ" |
 
-You can either create objects using the full class name
-
-	# use "new" here
-    var ds = new LocusZoom.Data.AssociationSource("http://url.com")
 	
-or you can create them from the `LocusZoom.KnownDataSources` object using the short name
-
-	# these will produce the same results
-    var ds = LocusZoom.KnownDataSources.create("AssociationLZ", "http://url.com")
-	# or, using "new"
-	var ds = new (LocusZoom.KnownDataSources.get("AssociationLZ"))("http://url.com")
-
-You may notice that there are two choices for LD source. This is because the original API has been replaced with the Michigan [LDServer](https://github.com/statgen/LDServer). The old source was preserved for backwards compatibility, but the `LDLZ2` source is compatible with the new API (including standalone LDServer installations).
-	
-We discuss how to create your own data sources below.
+We discuss how to create your own adapters below.
 
 ## Specifying Data Sources For Your Plot
 
-LocusZoom requires you to define a collection of data sources so it knows where to retrieve your data from. Those data sources are stored in a `LocusZoom.DataSources` collection. You can create such a collection
+LocusZoom requires you to define a collection of adapters so it knows where to retrieve your data from. Those adapters are classes that describe how to talk to a specific API and return data in a form that LocusZoom can recognize. When a plot is first created, the specific adapter instances (how to fetch that dataset) are stored in a `LocusZoom.DataSources` collection. You can create such a collection
 
     var data_sources = new LocusZoom.DataSources();
 
 These data source collections are designed to associate a data "namespace" to a data source object. This namespace will be used to identify which data source different fields should be retrieved from.
 
-You can either add an initialized data source object or you can pass in an array of values which will be passed to `LocusZoom.KnownDataSources.create` to initialize the object for you. For example, where will initialize two different sources using each of the different methods.
+You can either add an initialized data source object or you can pass in an array of values which will be passed to `LocusZoom.Adapters.create` to initialize the object for you. For example, 
 
     data_sources.add("trait1", ["AssociationLZ", {url: "http://server.com/api/single/", params: {analysis: 1}}]);
-    data_sources.add("trait2", new  LocusZoom.Data.AssociationSource({url: "http://server.com/api/single/", params: {analysis: 2}}]));
 
 Here we've supplied a different "namespace" for each data source. When you specify a field from these data source when building a plot, you will use "namespace:field". For example, if these data sources provide a "pvalue" field, you would specify either "trait1:pvalue" or "trait2:pvalue" to access data from each of those sources. 
 
@@ -76,9 +61,21 @@ Because Connectors are also a data source, the fields array would need to specif
 
 ## Creating Your Own Data Source
 
-It is relatively straight forward to create your own `DataSource` object or to customize the behavior of an existing `DataSource` object. To do this, you will need to use the `LocusZoom.Data.Source.extend()` method. For example
+It is relatively straight forward to create your own `DataSource` object or to customize the behavior of an existing `DataSource` object. To do this, you will need to create an explicit ES6 subclass:
 
-    var mysource = LocusZoom.Data.Source.extend();
+```javascript
+import {BaseApiAdapter} from 'locuszoom/data';
+
+class NewSource extends BaseApiAdapter {}
+
+LocusZoom.adapters.add('NewSource', NewSource);
+```
+
+If you are including LocusZoom in your page via a script tag without special tooling, a helper is available that will both create and register the subclass for the specified parent class:
+
+
+`LocusZoom.Adapters.add('AssociationLZ', 'ModifiedAssociationSource', { getURL() { /* ... */} });`
+
 	
 By default, sources are set to work with GET requests and will understand data returned as an array of objects or a named object with arrays of values. If your API end point satisfied these requirements, you just need to tell your data source where to pull the data from by customizing the `getURL` method
 
@@ -87,13 +84,6 @@ By default, sources are set to work with GET requests and will understand data r
 	}
 	
 You have access to the [[State]] of the plot. This keeps track of things like the current chromosome and position ranges. You also have access to any data from previously executed data sources in the `chain` object. And finally you have access to the list of fields requested from your data source.
-
-The `extend()` method can take three parameters
-
-    LocusZoom.Data.Source.extend(constructorFun, shortName, base)
-	
-You can pass in a constructor function that you would like to be called on initialization. You can optionally pass in a `shortName` if you would like to register your data source with the `KnownDataSources`. This will allow you to use the short name when creating your `DataSources` collection. And finally you can specify a base class. By default you inherit from the default `Data.Source` class. If you would like to have acess to the prototype methods for a different class, you can specify that class by either passing in an instantiated object, or by passing in a short name of an existing data source as string.
-
 Sometimes, however, more customization will be required than just creating a `getURL` method. The basic data source object has many more methods that you can customize for your own data end points. Most of the work happens in the `getData` function. Here is a list of functions that are called by default in the `getData` method
 
 
