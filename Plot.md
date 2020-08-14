@@ -89,6 +89,10 @@ The following plot-level events are currently supported:
 * `element_selection` - receives several pieces of `data` associated with the element: `{ element: element_data, active: toggle }`
   A selectable data element in any of the plot's data layers has changed selection status (eg a gene has been clicked to show tooltip). The event identifies whether the element is being selected or deselected.
 
+* `panel_removed` - Report the ID for any panels removed from the plot by user action (such as the remove panel toolbar button). This can be useful for coordinating the plot with external UI elements.
+
+* `region_changed` - Report the exact `chr`, `start`, and `end` values after any pan, zoom, or manual region change operation. This is the most accurate way of determining region coordinates, because it correctly accounts for edge cases where a user might request non-integer position coordinates, or tries to zoom out too far.
+
 To register a hook for any of these events use the plot's **`on()`** method like so:
 
 ```javascript
@@ -162,8 +166,8 @@ var layout = {
 * **`panel_boundaries`** - *Boolean*  
   Whether or not to show draggable boundary elements between panels (when the mouse is near a boundary between panels or the bottom of the plot) that allow for a user to adjust the heights of panels on an individual basis. Also shows a plot-level resize handle in the lower right corner of the plot when the mouse is in that area. Defaults to `true`.  
 
-* **`responsive_resize`** - *String* | *Boolean*  
-  Whether and the LocusZoom plot should automatically resize itself to fill the width of its containing element while maintaining its aspect ratio. When set to `'both'` (or the legacy synonym `true`), as the containing element of a plot changes size (e.g. when the browser window is resized, mobile device is flipped portrait/landscape, etc.) the plot will, in most browser environments, automatically detect the change and redraw the plot to fill the newly available width while maintaining the existing plot aspect ratio (within the bounds set by the layout minimums). Optionally, you may use `'width_only'` to resize only the width of the container (without preserving the aspect ratio). This can prevent issues that occur if the container is resized frequently, such as if the plot is shown in a tabbed UI. Defaults to `false`.
+* **`responsive_resize`** - *Boolean*  
+  Whether and the LocusZoom plot should automatically resize itself to fill the width of its containing element while maintaining its aspect ratio. When set to `true`, it will resize the width of the container (without preserving the aspect ratio). Defaults to `false`.
   **Note:** apply the class `lz-container-responsive` to the containing element for best results.  
 
 * **`mouse_guide`** - *Boolean*
