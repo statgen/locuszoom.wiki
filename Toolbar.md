@@ -51,7 +51,9 @@ LocusZoom has the following Toolbar Widgets pre-defined:
 * [Title](#title)
 * [Dimensions](#dimensions)
 * [Region Scale](#region-scale)
-* [Download](#download)
+* [Download SVG](#download-svg)
+* [Download PNG](#download-png)
+* [Filter field](#filter-field)
 * [Toggle Legend](#toggle-legend)
 * [Remove Panel](#remove-panel)
 * [Move Panel Up](#move-panel-up)
@@ -100,7 +102,7 @@ Renders text to display the current scale of the genome region displayed as defi
 }
 ```
 
-#### Download
+#### Download SVG
 
 Renders a button to allow for downloading the current plot as an SVG image. Example:
 
@@ -118,6 +120,58 @@ Renders a button to allow for downloading the current plot as an SVG image. Exam
   Value of the title attribute for the button (shown by browsers automatically on hover, i.e. help text).
 * **`filename`**- *String*
   The filename to use when saving the plot (default: locuszoom.svg)
+
+#### Download PNG
+
+Renders a button to allow for downloading the current plot as a PNG image. Example:
+
+```javascript
+{
+  type: "download_png",
+  color: "green",
+  position: "left"
+}
+```
+##### Unique directives
+* **`button_html`** - *String*
+  Text or HTML to display for the button caption
+* **`button_title`** - *String*  
+  Value of the title attribute for the button (shown by browsers automatically on hover, i.e. help text).
+* **`filename`**- *String*
+  The filename to use when saving the plot (default: locuszoom.png)
+
+
+### Filter Field
+Allow the user to interactively modify filters for the specified datalayer so that only certain points are shown, based on the value typed into the text box. If an invalid value is provided, a red border is shown and the filter is cleared.
+
+```javascript
+    {
+        type: 'filter_field',
+        position: 'right',
+        layer_name: 'coaccessibility',
+        field: 'access:score',
+        field_display_html: 'Score',
+        operator: '>=',
+        data_type: 'number',
+    }
+```
+
+##### Unique directives
+* **`layer_name`** - *String*
+  The name/ID of the data layer to be controlled by this widget
+* **`field`** - *String*
+  The field to be filtered. If no default filter is provided in the original layout, it will be created automatically when a value is entered.
+* **`field_display_html`** - *String*
+  Human-friendly representation of the field name shown to users
+* **`operator`** - *String*
+  The data layer filter operator to use.
+* **`data_type`** - *String*
+  What type coercion to apply to the user-entered value when using this filter: `'number'` or `'string'` (default: string)
+* **`filter_id`** - *String*
+  (optional) More than one filter can be specified using the same operator (this is most useful for inequality comparisons- "!=a and != b"). This lets the widget know which of the multiple filters is controlled by this widget.
+* **`input_size`** - *number
+  (optional, default=4) The width of the input field, in number of characters 
+
 
 ### Toggle Legend
 Renders a button that toggles display of the legend for the current panel. **Will only work on panel toolbars.**
