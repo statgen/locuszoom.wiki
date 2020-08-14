@@ -1,25 +1,25 @@
-> [[API Reference|Home]] ▸ **Dashboard**
+> [[API Reference|Home]] ▸ **Toolbar**
 
-# Dashboard
+# Toolbar
 
-A Dashboard is an HTML element used for presenting arbitrary user interface components. Dashboards are anchored to either the entire [[Plot]] or to individual [[Panels|Panel]].
+A Toolbar is an HTML element used for presenting arbitrary user interface widgets. Toolbars are anchored to either the entire [[Plot]] or to individual [[Panels|Panel]].
 
-## Dashboard Methods
+## Toolbar Methods
 
-Once a dashboard is created on a plot or panel it can be accessed by the attribute named `dashboard` and has the following methods:
+Once a toolbar is created on a plot or panel it can be accessed by the attribute named `toolbar` and has the following methods:
 
-* **`dashboard.show()`**  
-  Make the dashboard appear. If it doesn't exist yet create it, including creating/positioning all components within, and make sure it is set to be visible.  
+* **`toolbar.show()`**  
+  Make the toolbar appear. If it doesn't exist yet create it, including creating/positioning all widgets within, and make sure it is set to be visible.  
 
 *other methods to be documented*
 
-## Dashboard Layout
+## Toolbar Layout
 
-A dashboard's **layout** is a serializable object that describes general settings and individual components for the dashboard. For example:
+A toolbar's **layout** is a serializable object that describes general settings and individual widgets for the toolbar. For example:
 
 ```javascript
-dashboard: {
-  components: [
+toolbar: {
+  widgets: [
     {
       type: "title",
       title: "LocusZoom",
@@ -31,22 +31,22 @@ dashboard: {
 
 ### Supported Layout Directives
 
-* **`components`** - *Array*  
-  Array of [[Component layout objects|Dashboard#dashboard-component-types]].
+* **`widgets`** - *Array*  
+  Array of [[Widget layout objects|Toolbar#toolbar-widget-types]].
 
-### Default Dashboard Component Layout Directives
+### Default Toolbar Widget Layout Directives
 
-All components are defined with their own layout objects (examples below). Many components support different layout directives to do different things. However, there are some component layout directives that may apply broadly to many components:
+All widgets are defined with their own layout objects (examples below). Many widgets support different layout directives to do different things. However, there are some widget layout directives that may apply broadly to many widgets:
 
 * **`position`** - *String*  
-  Whether to float the component left or right. Can be `"left"` or `"right"`. Defaults to `"left"`.
+  Whether to float the widget left or right. Can be `"left"` or `"right"`. Defaults to `"left"`.
 
 * **`color`** - *String*  
-  Color scheme for the component. Applies to buttons and menus. Possible values are `"gray"`, `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"`, and `"purple"`. Defaults to `"gray"`.
+  Color scheme for the widget. Applies to buttons and menus. Possible values are `"gray"`, `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"`, and `"purple"`. Defaults to `"gray"`.
 
-### Dashboard Component Types
+### Toolbar Widget Types
 
-LocusZoom has the following Dashboard Components pre-defined:
+LocusZoom has the following Toolbar Widgets pre-defined:
 
 * [Title](#title)
 * [Dimensions](#dimensions)
@@ -120,7 +120,7 @@ Renders a button to allow for downloading the current plot as an SVG image. Exam
   The filename to use when saving the plot (default: locuszoom.svg)
 
 ### Toggle Legend
-Renders a button that toggles display of the legend for the current panel. **Will only work on panel dashboards.**
+Renders a button that toggles display of the legend for the current panel. **Will only work on panel toolbars.**
 
 ```javascript
 {
@@ -131,7 +131,7 @@ Renders a button that toggles display of the legend for the current panel. **Wil
 
 #### Remove Panel
 
-Renders a button that will remove the parent panel from the plot. **Will only work on panel dashboards.** Example:
+Renders a button that will remove the parent panel from the plot. **Will only work on panel toolbars.** Example:
 
 ```javascript
 {
@@ -143,7 +143,7 @@ Renders a button that will remove the parent panel from the plot. **Will only wo
 
 #### Move Panel Up
 
-Renders a button to allow for moving the panel up relative to other panels in terms of y-index. **Will only work on panel dashboards.** Example:
+Renders a button to allow for moving the panel up relative to other panels in terms of y-index. **Will only work on panel toolbars.** Example:
 
 ```javascript
 {
@@ -155,7 +155,7 @@ Renders a button to allow for moving the panel up relative to other panels in te
 
 #### Move Panel Down
 
-Renders a button to allow for moving the panel down relative to other panels in terms of y-index. **Will only work on panel dashboards.** Example:
+Renders a button to allow for moving the panel down relative to other panels in terms of y-index. **Will only work on panel toolbars.** Example:
 
 ```javascript
 {
@@ -166,7 +166,7 @@ Renders a button to allow for moving the panel down relative to other panels in 
 ```
 
 #### Resize to data
-Renders a button that resizes the panel to fit all available data. Useful for tracks such as genes, where an arbitrary amount of data may be shown in an initially fixed height. **Will only work on panel dashboards.**
+Renders a button that resizes the panel to fit all available data. Useful for tracks such as genes, where an arbitrary amount of data may be shown in an initially fixed height. **Will only work on panel toolbars.**
 
 ```javascript
 {
@@ -208,7 +208,7 @@ Renders button with arbitrary text that, when clicked, toggles the appearance of
 
 
 #### Display Options
-This panel-level dashboard widget creates a button that lets the user change between several different (pre-set) display options. For example, points can be colored based on different fields, or the same data can be drawn according to different size or coloring schemes. (solid color, gradient, etc)
+This panel-level toolbar widget creates a button that lets the user change between several different (pre-set) display options. For example, points can be colored based on different fields, or the same data can be drawn according to different size or coloring schemes. (solid color, gradient, etc)
 
 ```javascript
 {
@@ -255,9 +255,9 @@ This panel-level dashboard widget creates a button that lets the user change bet
   Specify a set of standard layout directives for each data point, for the fields this button knows how to control (as set in `fields_whitelist`, above). Each key supports the full syntax and power available to these options in a data layer, including scalable parameters. For example: colors can be a gradient, and point size / shape can be controlled conditionally based on field value.
 
 #### Set state
-Set a particular field in `plot.state` to a specific value. Since some data sources and rendering options depend on the value of a field in `plot.state`, this can be used to modify requests dynamically- eg, to let users select a custom LD panel. (the built-in predefined dashboard button `ldlz2_pop_selector` is a special case of this widget)
+Set a particular field in `plot.state` to a specific value. Since some data sources and rendering options depend on the value of a field in `plot.state`, this can be used to modify requests dynamically- eg, to let users select a custom LD panel. (the built-in predefined toolbar button `ldlz2_pop_selector` is a special case of this widget)
 
-Because this sets global options (plot.state), this button **will only work on plot dashboards**.
+Because this sets global options (plot.state), this button **will only work on plot toolbars**.
 
 ```javascript
 {
