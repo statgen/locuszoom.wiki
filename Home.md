@@ -4,7 +4,7 @@
 
 Creating a LocusZoom plot requires two pieces of information:
 
-* [[Data Sources]]
+* [[Data Sources| Adapters]]
 * [[Layout|Layouts]]
 
 Once defined these values can be passed to the `populate()` method along with a selector to identify a div, like so:
@@ -29,9 +29,9 @@ A [[Panel]] is a subdivided area of a plot. Panels contain graph features such a
 
 A [[Data Layer]] is a layer within a panel for representing data. Data layers are stacked depth-wise along the z-axis in the other they are added unless directed differently by their layouts.
 
-### [[Dashboard]]
+### [[Toolbar]]
 
-A [[Dashboard]] is an HTML element that can contain information or user interface components relevant to a plot. Dashboards can be attached to the plot as a whole or to individual panels. They are described with their own layouts nested within the layouts of the parent plot or panel.
+A [[Toolbar]] is an HTML element that can contain information or user interface widgets relevant to a plot. Toolbars can be attached to the plot as a whole or to individual panels. They are described with their own layouts nested within the layouts of the parent plot or panel.
 
 ### [[Legend]]
 
@@ -51,39 +51,3 @@ Locuszoom.js creates an global object namespace called `LocusZoom`. This object 
 * **`LocusZoom.populate(selector, datasource, [layout])`**  
   
   Identical to `LocusZoom.populate()` but will generate plot in *all* elements that match the DOM query selector string, not just the first found.  
-
-* **`LocusZoom.positionIntToString(pos, exp, suffix)`**  
-  
-  Convert an integer position to a string (e.g. `23423456` => `"23.42 (Mb)"`)  
-  * `pos` *integer, required* - Position value.  
-  * `exp` *integer, optional* - Exponent of the returned string's base (e.g. 3 for Kb, 6 for Mb, regardless of the value of `pos`). If not provided returned string will select smallest base divisible by 3 for a whole number value.   
-  * `suffix` *boolean, optional* - Whether or not to append a suffix (e.g. "Mb") to the end of the returned string. Defaults to `false`.  
-
-* **`LocusZoom.positionStringToInt(pos)`**  
-  
-  Convert a string position to an integer (e.g. `"5.8 Mb"` => `58000000`)
-  * `pos` *integer, required* - Position value.  
-
-* **`LocusZoom.getToolTipData(node)`**  
-
-  Method for use in custom javascript within a tooltip's custom HTML to gain access to the data that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the tooltip's underlying data to the console:  
-  
-  `<button onclick="console.log(LocusZoom.getToolTipData(this);">Click Me</button>`  
-
-* **`LocusZoom.getToolTipDataLayer(node)`**  
-
-  Method for use in custom javascript within a tooltip's custom HTML to gain access to the data layer containing the element that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the data layer containing the element that generated the tooltip to the console:  
-  
-  `<button onclick="console.log(LocusZoom.getToolTipDataLayer(this);">Click Me</button>`  
-
-* **`LocusZoom.getToolTipPanel(node)`**  
-
-  Method for use in custom javascript within a tooltip's custom HTML to gain access to the panel containing the data layer and element that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the tooltip's parent panel to the console:  
-  
-  `<button onclick="console.log(LocusZoom.getToolTipPanel(this);">Click Me</button>`  
-
-* **`LocusZoom.getToolTipPlot(node)`**  
-
-  Method for use in custom javascript within a tooltip's custom HTML to gain access to the parent plot that generated the tooltip. Works recursively to locate the parent tooltip element regardless of how nested an element is in the custom HTML. For example, this custom button element in a tooltip would log the tooltip's parent plot to the console:  
-  
-  `<button onclick="console.log(LocusZoom.getToolTipPanel(this);">Click Me</button>`  
