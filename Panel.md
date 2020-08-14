@@ -308,8 +308,8 @@ x: {
 
 ### Complex Object Layout Directives
 
-* **`dashboard`** - *Object*  
-  A [[Dashboard layout|Dashboard#dashboard-layout]] object. Will be automatically displayed as a mouse-enabled overlay along the top of the panel if defined with components.
+* **`toolbar`** - *Object*  
+  A [[Toolbar layout|Toolbar#toolbar-layout]] object. Will be automatically displayed as a mouse-enabled overlay along the top of the panel if defined with widgets.
 
 * **`legend`** - *Object*  
   A [[Legend layout|Legend#legend-panel-layout]] object. Will be automatically rendered as an SVG object similar to how axes are rendered for a given panel.
