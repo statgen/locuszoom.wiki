@@ -28,6 +28,9 @@ Once a plot has been created (e.g. the value returned from `LocusZoom.populate()
 * **`plot.refresh()`**  
   Shortcut to apply an empty state object with `applyState`. In other words this triggers a call to request all data for the plot using all existing state values, essentially re-requesting and re-rendering all existing data.  
 
+* **`plot.destroy()**
+  Remove the widget from the DOM and clean up all relevant event listeners. This is useful for single-page applications where plots may be created or destroyed without reloading the page. After calling this method, use `delete plot;` to remove any remaining references.
+
 ## Plot Widgets
 
 Plots have a few widgets for various special use cases.
