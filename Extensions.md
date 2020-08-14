@@ -4,6 +4,14 @@ LocusZoom provides some companion functionality to serve common needs, but that 
 
 Each extension must be included separately into your site, after LocusZoom.js has been loaded.
 
+If loading both LocusZoom and the extension via a `<script>` tag, the extension will automatically be registered- including the file is sufficient and no further action is required. If you are using an ES6 module system (eg webpack) or a JS framework (react, vue, etc), the extension should be loaded as an ES6 module and registered before use, as follows:
+
+```javascript
+import extensionName from 'locuszoom/esm/ext/<name>';
+LocusZoom.use(extensionName);
+```
+
+
 ## Dynamic URLs
 
 ### Description
