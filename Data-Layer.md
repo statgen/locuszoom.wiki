@@ -265,7 +265,7 @@ The **`forest`** Data Layer type implements a standard forest plot, including su
   Size, in square pixels, to render each point in the scatter plot. For example, a square point with a `point_size` of 64 will be an 8x8 square. Defaults to `40`.  
 
 * **`point_shape`** - *String, Scalable*  
-  Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/mbostock/d3/wiki/SVG-Shapes#symbol_type) (i.e.: "circle", "cross", "diamond", "square", "triangle-down", and "triangle-up"). Defaults to "circle".  
+  Shape of each point on the data layer as represented by a string. Supported values map to the [d3 SVG Symbol Types](https://github.com/d3/d3-shape#symbols) (i.e.: "circle", "cross", "diamond", "square", "triangle", "star", and "wye"), plus "triangledown". Defaults to "circle".  
 
 * **`confidence_interval`** - *Object*  
   Object defining the fields define the start and end of confidence intervals for each data point. Leave undefined or set to `false` to prevent confidence interval data from being rendered.  
