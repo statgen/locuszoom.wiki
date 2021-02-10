@@ -47,7 +47,3 @@ Locuszoom.js creates an global object namespace called `LocusZoom`. This object 
   * `selector` *string, required* - DOM query selector string.  
   * `datasource` *object, required* - A valid [[Data Sources]] object that defines the namespaces and methods for retrieving data.  
   * `layout` *object, optional* - A valid [[Layout|Layouts]] object that defines the geometry and behaviors of the plot. If not provided the standard association plot layout will be used.  
-
-* **`LocusZoom.populate(selector, datasource, [layout])`**  
-  
-  Identical to `LocusZoom.populate()` but will generate plot in *all* elements that match the DOM query selector string, not just the first found.  
